@@ -7,9 +7,7 @@
 }
 
 .actionButton {
-  width: calc(
-    100% - var(--padding-content-block) - var(--padding-content-block)
-  );
+  width: calc(100% - var(--padding-content-block) - var(--padding-content-block));
   font-size: 17px;
   font-weight: 500;
   padding-inline: var(--padding-content-block);
@@ -45,11 +43,11 @@
 }
 
 .actionButtonLight {
-  background-color: #f8e7ff;
+  background-color: #e7f0f5;
   color: var(--color-accent);
 
   &:hover {
-    background-color: #e5c9ff;
+    background-color: #d8e5ed;
   }
 }
 

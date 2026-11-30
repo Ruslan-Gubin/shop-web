@@ -73,6 +73,8 @@ export default async function DetailPage(req: Props) {
   const protocol = headersList.get("x-forwarded-proto")?.split(",")[0] || "http";
   const baseUrl = `${protocol}://${host}`;
   const fullUrl = `${baseUrl}/catalog/detail/${params.id}`;
+  console.log(protocol);
+  console.log("fullUrl:", fullUrl);
 
   const recommended = recommendedData.data || [];
   const category = categoriesData.data || [];

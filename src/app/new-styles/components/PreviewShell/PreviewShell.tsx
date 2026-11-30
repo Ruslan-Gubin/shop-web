@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import type { ProductModel } from "@/app/action";
-import type { SearchModel } from "@/app/catalog/action";
+mport type { SearchModel } from "@/app/catalog/action";
 import { HeaderNewStyle } from "../HeaderNewStyle/HeaderNewStyle";
 import { ProductCardNewStyle } from "../ProductCardNewStyle/ProductCardNewStyle";
 import styles from "./PreviewShell.module.css";

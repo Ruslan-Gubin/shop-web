@@ -101,7 +101,6 @@ export const QuickViewModal = () => {
   const available = stocks?.accounting ? stocks?.available : null;
   const photosCount = product && Array.isArray(product.photos) ? product.photos.length : 0;
 
-  console.log(photosCount);
   return (
     <>
       {product && (
