@@ -18,6 +18,7 @@ type Props = {
   rating: number;
   reviewCount: number;
   photos: PhotoModel[];
+  backendUrl: string;
 };
 
 export const ProductCard = (props: Props) => {
@@ -29,7 +30,7 @@ export const ProductCard = (props: Props) => {
     <li className={styles.productItem}>
       <div className={styles.productItemImgContainer}>
         <Link href={`/catalog/detail/${props.id}`}>
-          <ProductCardImage photos={props.photos} />
+          <ProductCardImage photos={props.photos} backendUrl={props.backendUrl} />
         </Link>
         <div className={styles.heardButtonContainer}>
           <ProductFavorites id={props.id} />

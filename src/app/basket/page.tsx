@@ -4,6 +4,7 @@ import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { fetchBasketData, revalidateBasketAction } from "./action";
 import { BasketWrapper } from "./components/BasketWrapper";
+import { CONFIG_APP } from "@/shared/config/config";
 
 export default async function BasketPage() {
   const cookieStore = await cookies();
@@ -58,6 +59,7 @@ export default async function BasketPage() {
       <section className="carousel-list">
         {recent.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             headerLink={recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined}
             products={recent}
             title="Вы недавно смотрели"
@@ -67,6 +69,7 @@ export default async function BasketPage() {
 
         {basketProducts.length > 0 && buyTogether.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             revalidateBasketAction={revalidateBasketAction}
             products={buyTogether}
             title="С этими товарами покупают"
@@ -75,6 +78,7 @@ export default async function BasketPage() {
 
         {basketProducts.length === 0 && recommended.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             revalidateBasketAction={revalidateBasketAction}
             products={recommended}
             title="Подобрали для вас"

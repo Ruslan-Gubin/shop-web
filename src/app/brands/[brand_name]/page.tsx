@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { CatalogProducts } from "@/app/catalog/Categories/Products/Products";
+import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { getDecodeBrandName } from "@/shared/helpers/getDecodeBrandName";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
@@ -68,6 +69,7 @@ export default async function BrandsPage(req: {
 
       {products.length > 0 ? (
         <CatalogProducts
+          backendUrl={CONFIG_APP.BACKEND_URL}
           key={patch}
           limit={limit}
           total={totalCount}
@@ -90,6 +92,7 @@ export default async function BrandsPage(req: {
       <section className="carousel-list">
         {recent.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             headerLink={recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined}
             products={recent}
             title="Вы недавно смотрели"
@@ -97,7 +100,11 @@ export default async function BrandsPage(req: {
         )}
 
         {brandProducts.length === 0 && recommended.length > 0 && (
-          <CarouselProducts products={recommended} title="Подобрали для вас" />
+          <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
+            products={recommended}
+            title="Подобрали для вас"
+          />
         )}
       </section>
     </section>

@@ -17,6 +17,7 @@ type Props = {
   isHomePage?: boolean;
   limit: number;
   total: number;
+  backendUrl: string;
 };
 
 export const CatalogProducts = (props: Props) => {
@@ -59,6 +60,7 @@ export const CatalogProducts = (props: Props) => {
   return (
     <div className={styles.productsList}>
       <ProductList
+        backendUrl={props.backendUrl}
         products={data.length > 0 ? data : props.products}
         variant={
           props.isHomePage

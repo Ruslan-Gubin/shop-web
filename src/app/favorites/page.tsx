@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
@@ -42,7 +43,7 @@ export default async function FavoritesPage() {
       {favorites.length > 0 ? (
         <>
           <PageHeader title="Избранное" subtitle={`${favorites.length} ${decString}`} />
-          <ProductList variant="md" products={favorites} />
+          <ProductList backendUrl={CONFIG_APP.BACKEND_URL} variant="md" products={favorites} />
         </>
       ) : (
         <>
@@ -55,6 +56,7 @@ export default async function FavoritesPage() {
           <section className="carousel-list">
             {recent.length > 0 && (
               <CarouselProducts
+                backendUrl={CONFIG_APP.BACKEND_URL}
                 headerLink={
                   recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined
                 }
@@ -64,7 +66,11 @@ export default async function FavoritesPage() {
             )}
 
             {recommended.length > 0 && (
-              <ProductSection products={recommended} title="Подобрали для вас" />
+              <ProductSection
+                backendUrl={CONFIG_APP.BACKEND_URL}
+                products={recommended}
+                title="Подобрали для вас"
+              />
             )}
           </section>
         </>

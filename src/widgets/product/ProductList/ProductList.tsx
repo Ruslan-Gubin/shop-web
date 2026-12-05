@@ -5,6 +5,7 @@ import styles from "./ProductList.module.css";
 type Props = {
   products: ProductModel[];
   variant?: "" | "md" | "lg" | "catalog";
+  backendUrl: string;
 };
 
 export const ProductList = (props: Props) => {
@@ -12,6 +13,7 @@ export const ProductList = (props: Props) => {
     <ul className={`${styles.productList} ${props.variant ? styles[props.variant] : ""}`}>
       {props.products.map((product) => (
         <ProductCard
+          backendUrl={props.backendUrl}
           photos={product.photos}
           key={product.id}
           id={product.id}

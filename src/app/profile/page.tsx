@@ -10,6 +10,7 @@ import { fetchProfileData } from "./action";
 import { LogoutButton } from "./components/LogoutButton/LogoutButton";
 import { ProfileContent } from "./components/ProfileContent/ProfileContent";
 import styles from "./Profile.module.css";
+import { CONFIG_APP } from "@/shared/config/config";
 
 export default async function ProfilePage() {
   const cookieStore = await cookies();
@@ -115,6 +116,7 @@ export default async function ProfilePage() {
       )}
       {recent.length > 0 && (
         <CarouselProducts
+          backendUrl={CONFIG_APP.BACKEND_URL}
           headerLink={recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined}
           products={recent}
           title="Вы недавно смотрели"
@@ -122,7 +124,11 @@ export default async function ProfilePage() {
       )}
       {recommended.length > 0 && (
         <section className="carousel-list">
-          <CarouselProducts products={recommended} title="Подобрали для вас" />
+          <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
+            products={recommended}
+            title="Подобрали для вас"
+          />
         </section>
       )}
     </section>

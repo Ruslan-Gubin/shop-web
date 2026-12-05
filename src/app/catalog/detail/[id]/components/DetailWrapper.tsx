@@ -4,6 +4,7 @@ import type {
   ProductModel,
   ProductSpecificationModel,
 } from "@/app/action";
+import { CONFIG_APP } from "@/shared/config/config";
 import { ActionBasket } from "./ActionBasket/ActionBasket";
 import { AddRecent } from "./AddRecent/AddRecent";
 import { DetailHeader } from "./DetailHeader/DetailHeader";
@@ -38,7 +39,7 @@ export const DetailWrapper = (props: Props) => {
         breadcrumbs={props.breadcrumbs}
       />
       <section className={styles.detailsContent}>
-        <Photos photos={props.photos} />
+        <Photos backendUrl={CONFIG_APP.BACKEND_URL} photos={props.photos} />
         <DetailInfo
           reviewsData={props.reviewsOptions}
           questionCount={props.questionCount}

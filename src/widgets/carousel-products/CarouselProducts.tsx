@@ -20,6 +20,7 @@ type Props = {
     text: string;
   };
   revalidateBasketAction?: () => Promise<void>;
+  backendUrl: string;
 };
 
 export const CarouselProducts = (props: Props) => {
@@ -46,7 +47,7 @@ export const CarouselProducts = (props: Props) => {
                   <ProductFavorites id={product.id} />
                 </div>
                 <Link href={`/catalog/detail/${product.id}`}>
-                  <ProductCardImage photos={product.photos} />
+                  <ProductCardImage backendUrl={props.backendUrl} photos={product.photos} />
                 </Link>
                 <div className={styles.fastView}>
                   <div className={styles.fastViewButtonContainer}>

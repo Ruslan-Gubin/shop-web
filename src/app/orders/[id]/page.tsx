@@ -9,6 +9,7 @@ import { OrderProducts } from "./components/OrderProducts/OrderProducts";
 import { PaidInfo } from "./components/PaidInfo/PaidInfo";
 import { ShortageBlock } from "./components/ShortageBlock/ShortageBlock";
 import styles from "./Page.module.css";
+import { CONFIG_APP } from "@/shared/config/config";
 
 type Props = {
   id: string;
@@ -62,6 +63,7 @@ export default async function OrderDetailPage(req: { params: Promise<Props> }) {
             <OrderHeader order={order} />
 
             <OrderProducts
+              backendUrl={CONFIG_APP.BACKEND_URL}
               products={products}
               productsOrigin={productsOrigin}
               orderStatus={order.status}

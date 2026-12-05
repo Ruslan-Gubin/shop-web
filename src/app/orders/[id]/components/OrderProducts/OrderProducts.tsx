@@ -9,6 +9,7 @@ type Props = {
   products: OrderProductModel[];
   productsOrigin: ProductModel[];
   orderStatus: OrderStatus;
+  backendUrl: string;
 };
 
 export const OrderProducts = (props: Props) => {
@@ -28,6 +29,7 @@ export const OrderProducts = (props: Props) => {
           {props.products.map((product) => (
             <li key={product.id}>
               <OrderProductCard
+                backendUrl={props.backendUrl}
                 product_id={product.product_id}
                 name={product.name}
                 price={product.price}

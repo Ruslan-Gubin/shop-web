@@ -2,6 +2,7 @@ import "./styles/reset.css";
 import "./styles/globals.css";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { CONFIG_APP } from "@/shared/config/config";
 import { Footer } from "@/views/Footer/Footer";
 import { Header } from "@/views/Header/Header/Header";
 import { MenuWrapper } from "@/widgets/menu/MenuWrapper";
@@ -34,7 +35,7 @@ export default async function RootLayout(
       <Suspense>
         <body className={styles.layoutWrapper}>
           <NotificationList />
-          <QuickViewModal />
+          <QuickViewModal backendUrl={CONFIG_APP.BACKEND_URL} />
           <header className={styles.layoutHeader}>
             <div className={styles.container}>
               <Header

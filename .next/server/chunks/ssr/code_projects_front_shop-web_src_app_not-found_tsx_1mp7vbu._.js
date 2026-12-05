@@ -1,0 +1,3 @@
+module.exports=[58302,a=>{"use strict";var b=a.i(7369),c=a.i(14877);a.s(["default",0,function(){return(0,b.jsxs)("div",{children:[(0,b.jsx)("h2",{style:{paddingBottom:"var(--padding-content-block)"},children:"По Вашему запросу ничего не найдено"}),(0,b.jsx)(c.default,{style:{position:"relative",top:"14px",width:"200px",paddingInline:"16px",paddingBlock:"12px",backgroundColor:"#A73AFD",borderRadius:"12px",color:"white"},href:"/",children:"На главную"})]})}])},26002,a=>{a.n(a.i(58302))}];
+
+//# sourceMappingURL=code_projects_front_shop-web_src_app_not-found_tsx_1mp7vbu._.js.map

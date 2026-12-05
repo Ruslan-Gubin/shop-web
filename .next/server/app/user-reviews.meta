@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "headers": {
+    "link": "</_next/static/media/Roboto_Black-s.p.3t21yi8qijwxz.ttf>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/ttf\", </_next/static/media/Roboto_Bold-s.p.1eccbop9l-d8t.ttf>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/ttf\", </_next/static/media/Roboto_Light-s.p.1_0t-x-14ndnb.ttf>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/ttf\", </_next/static/media/Roboto_Medium-s.p.22hezz_91dz1c.ttf>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/ttf\", </_next/static/media/Roboto_Regular-s.p.2zolmh9rru9br.ttf>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/ttf\"",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/user-reviews/layout,_N_T_/user-reviews/page,_N_T_/user-reviews"
+  },
+  "postponed": "1874:[0,{\"nextSegmentId\":0,\"rootFormatContext\":{\"insertionMode\":0,\"selectedValue\":null,\"tagScope\":0,\"viewTransition\":null},\"progressiveChunkSize\":12800,\"resumableState\":{\"idPrefix\":\"\",\"nextFormID\":0,\"streamingFormat\":0,\"bootstrapScripts\":[{\"src\":\"/_next/static/chunks/1lit4osrhb5lf.js\"}],\"instructions\":0,\"hasBody\":false,\"hasHtml\":false,\"unknownResources\":{\"font\":{\"/_next/static/media/Roboto_Black-s.p.3t21yi8qijwxz.ttf\":[],\"/_next/static/media/Roboto_Bold-s.p.1eccbop9l-d8t.ttf\":[],\"/_next/static/media/Roboto_Light-s.p.1_0t-x-14ndnb.ttf\":[],\"/_next/static/media/Roboto_Medium-s.p.22hezz_91dz1c.ttf\":[],\"/_next/static/media/Roboto_Regular-s.p.2zolmh9rru9br.ttf\":[]}},\"dnsResources\":{},\"connectResources\":{\"default\":{},\"anonymous\":{},\"credentials\":{}},\"imageResources\":{},\"styleResources\":{},\"scriptResources\":{},\"moduleUnknownResources\":{},\"moduleScriptResources\":{}},\"replayNodes\":[[\"lU\",0,[[\"Context\",0,[[\"Context\",0,[[\"ServerInsertedHTMLProvider\",0,[[\"Context\",0,[[\"sI\",0,[[\"sf\",0,[[\"sd\",0,[[\"sc\",0,[[\"s$\",0,[[\"Fragment\",0,[[\"Context\",2,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"Context\",0,[[\"sf\",0,[[\"sd\",0,[[\"sc\",0,[[\"af\",0,[[\"ad\",0,[[\"__next_root_layout_boundary__\",1,[[null,0,[[\"Context\",0,[[\"Fragment\",\"c\",[[\"html\",1,[[\"Suspense\",1,[[\"body\",0,[[\"header\",2,[[\"div\",0,[],1]],null],[\"main\",4,[[\"div\",0,[[null,0,[[\"Activity\",\"user-reviews\",[[\"Context\",\"user-reviews\",[[null,2,[[\"Fragment\",0,[[\"L\",0,[[\"K\",0,[[\"n\",0,[[\"m\",0,[[\"N\",0,[[\"Suspense\",0,[],3,[\"Suspense Fallback\",0,[],null],3]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],{\"1\":0,\"3\":2}]],null,[\"Suspense Fallback\",1,[],null],0]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],null]],\"replaySlots\":-1}]null",
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/user-reviews/__PAGE__",
+    "/user-reviews",
+    "/_index",
+    "/_head"
+  ]
+}

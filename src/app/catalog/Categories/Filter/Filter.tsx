@@ -138,6 +138,7 @@ export const Filter = (props: Props) => {
 
     router.push(updateUrl);
   };
+  console.log("showSort:", props.showSort);
 
   return (
     <section className={styles.filter}>
@@ -174,7 +175,7 @@ export const Filter = (props: Props) => {
             />
           </li>
         )}
-        {props.priceSettings.minPrice !== props.priceSettings.maxPrice && (
+        {props.priceSettings.minPrice !== props.priceSettings.maxPrice && props.showSort && (
           <li>
             <DropdownFilterPrice
               priceSettings={props.priceSettings}
@@ -213,10 +214,12 @@ export const Filter = (props: Props) => {
           </li>
         )}
       </ul>
-      <div className={styles.cartSizeActions}>
-        <FilterLargeSize />
-        <FilterNormalSize />
-      </div>
+      {props.showSort && (
+        <div className={styles.cartSizeActions}>
+          <FilterLargeSize />
+          <FilterNormalSize />
+        </div>
+      )}
     </section>
   );
 };

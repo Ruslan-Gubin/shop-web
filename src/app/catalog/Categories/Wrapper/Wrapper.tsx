@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CategoryModel, ProductModel } from "@/app/action";
+import { CONFIG_APP } from "@/shared/config/config";
 import { CatalogProducts } from "../Products/Products";
 import styles from "./Wrapper.module.css";
 
@@ -29,6 +30,7 @@ export const CatalogWrapper = async (props: Props) => {
         </ul>
       )}
       <CatalogProducts
+        backendUrl={CONFIG_APP.BACKEND_URL}
         key={props.patch}
         limit={props.limit}
         total={props.total}

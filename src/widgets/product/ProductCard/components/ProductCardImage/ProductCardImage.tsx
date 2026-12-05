@@ -6,6 +6,7 @@ import styles from "./ProductCardImage.module.css";
 
 type Props = {
   photos: PhotoModel[];
+  backendUrl: string;
 };
 
 export const ProductCardImage = (props: Props) => {
@@ -18,7 +19,7 @@ export const ProductCardImage = (props: Props) => {
               <img
                 key={photo.id}
                 className={styles.imgItem}
-                src={photo.url}
+                src={`${props.backendUrl}${photo.url}`}
                 alt="Product"
                 loading="lazy"
                 onError={listenerImgError}

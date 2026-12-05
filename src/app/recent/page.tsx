@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
@@ -33,11 +34,15 @@ export default async function RecentPage() {
       {recent.length > 0 ? (
         <>
           <PageHeader title="Вы смотрели" subtitle={`${recent.length} ${decString}`} />
-          <ProductList variant="md" products={recent} />
+          <ProductList backendUrl={CONFIG_APP.BACKEND_URL} variant="md" products={recent} />
 
           {recommended.length > 0 && (
             <section className="carousel-list">
-              <CarouselProducts products={recommended} title="Подобрали для вас" />
+              <CarouselProducts
+                backendUrl={CONFIG_APP.BACKEND_URL}
+                products={recommended}
+                title="Подобрали для вас"
+              />
             </section>
           )}
         </>
@@ -51,7 +56,11 @@ export default async function RecentPage() {
           />
           {recommended.length > 0 && (
             <section className="carousel-list">
-              <CarouselProducts products={recommended} title="Подобрали для вас" />
+              <CarouselProducts
+                backendUrl={CONFIG_APP.BACKEND_URL}
+                products={recommended}
+                title="Подобрали для вас"
+              />
             </section>
           )}
         </>

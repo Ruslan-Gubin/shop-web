@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
+import { CONFIG_APP } from "@/shared/config/config";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { UserActivity } from "@/views/user-activity/UserActivity";
@@ -73,8 +74,6 @@ export default async function DetailPage(req: Props) {
   const protocol = headersList.get("x-forwarded-proto")?.split(",")[0] || "http";
   const baseUrl = `${protocol}://${host}`;
   const fullUrl = `${baseUrl}/catalog/detail/${params.id}`;
-  console.log(protocol);
-  console.log("fullUrl:", fullUrl);
 
   const recommended = recommendedData.data || [];
   const category = categoriesData.data || [];
@@ -157,15 +156,32 @@ export default async function DetailPage(req: Props) {
           />
         )}
 
-        {similar.length > 0 && <CarouselProducts products={similar} title="Похожие товары" />}
+        {similar.length > 0 && (
+          <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
+            products={similar}
+            title="Похожие товары"
+          />
+        )}
         {buyTogether.length > 0 && (
-          <CarouselProducts products={buyTogether} title="С этим товаром покупают" />
+          <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
+            products={buyTogether}
+            title="С этим товаром покупают"
+          />
         )}
 
-        {recommended.length > 0 && <ProductSection title="Рекомендуем" products={recommended} />}
+        {recommended.length > 0 && (
+          <ProductSection
+            backendUrl={CONFIG_APP.BACKEND_URL}
+            title="Рекомендуем"
+            products={recommended}
+          />
+        )}
 
         {recent.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             headerLink={recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined}
             products={recent}
             title="Вы недавно смотрели"

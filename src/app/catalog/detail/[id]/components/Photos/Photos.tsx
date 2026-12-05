@@ -8,6 +8,7 @@ import styles from "./Photos.module.css";
 
 type Props = {
   photos: PhotoModel[];
+  backendUrl: string;
 };
 
 export const Photos = (props: Props) => {
@@ -93,7 +94,7 @@ export const Photos = (props: Props) => {
                       <img
                         loading="lazy"
                         onError={listenerImgError}
-                        src={photo.url}
+                        src={`${props.backendUrl}${photo.url}`}
                         alt="Select images"
                         className={styles.photoSelectImg}
                       />
@@ -139,7 +140,7 @@ export const Photos = (props: Props) => {
             <picture>
               <img
                 className={styles.selectPhoto}
-                src={props.photos[selectPhoto].url}
+                src={`${props.backendUrl}${props.photos[selectPhoto].url}`}
                 alt="Product images"
                 loading="lazy"
                 onError={listenerImgError}

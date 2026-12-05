@@ -1,4 +1,5 @@
 import type { ProductModel } from "@/app/action";
+import { CONFIG_APP } from "@/shared/config/config";
 import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
 import { Button } from "@/shared/ui/button-main/Button";
 import { BasketOpenQuickModalWrapper } from "../BasketOpenQuickModalWrapper/BasketOpenQuickModalWrapper";
@@ -32,7 +33,11 @@ export const ProductCardBasket = (props: Props) => {
           <picture className={styles.productPicture}>
             <img
               className={styles.productInfoImg}
-              src={props.product?.photos[0]?.url || EMPTY_IMG_SVG}
+              src={
+                props.product?.photos[0]?.url
+                  ? `${CONFIG_APP.BACKEND_URL}${props.product?.photos[0]?.url}`
+                  : EMPTY_IMG_SVG
+              }
               alt="Product img"
             />
           </picture>

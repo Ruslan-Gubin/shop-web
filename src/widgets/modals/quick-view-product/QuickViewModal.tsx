@@ -28,7 +28,11 @@ import { ProductOptions } from "@/widgets/product/product-options/ProductOptions
 import { ProductPrice } from "@/widgets/product/product-price/ProductPrice";
 import styles from "./QuickViewModal.module.css";
 
-export const QuickViewModal = () => {
+type Props = {
+  backendUrl: string;
+};
+
+export const QuickViewModal = (props: Props) => {
   const [selectImage, setSelectImage] = useState<number>(0);
   const isOpen = quickViewStore((store) => store.isOpen);
   const product_id = quickViewStore((store) => store.product_id);
@@ -125,7 +129,7 @@ export const QuickViewModal = () => {
                   loading="lazy"
                   onError={listenerImgError}
                   className={styles.image}
-                  src={product.photos[selectImage].url}
+                  src={`${props.backendUrl}${product.photos[selectImage].url}`}
                   alt="Product"
                 />
               </picture>

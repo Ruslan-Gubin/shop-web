@@ -112,6 +112,7 @@ export default async function CheckoutPage() {
       <section className="carousel-list">
         {recent.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             headerLink={recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined}
             products={recent}
             title="Вы недавно смотрели"
@@ -119,7 +120,11 @@ export default async function CheckoutPage() {
         )}
 
         {recommended.length > 0 && (
-          <ProductSection products={recommended} title="Подобрали для вас" />
+          <ProductSection
+            backendUrl={CONFIG_APP.BACKEND_URL}
+            products={recommended}
+            title="Подобрали для вас"
+          />
         )}
       </section>
     </section>

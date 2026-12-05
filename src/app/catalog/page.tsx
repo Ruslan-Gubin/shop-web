@@ -12,6 +12,7 @@ import styles from "./CatalogPage.module.css";
 import { Filter } from "./Categories/Filter/Filter";
 import { SimilarSearch } from "./Categories/SimilarSearch/SimilarSearch";
 import { CatalogWrapper } from "./Categories/Wrapper/Wrapper";
+import { CONFIG_APP } from "@/shared/config/config";
 
 export const generateMetadata = async (req: CatalogProps): Promise<Metadata> =>
   getMetadataCatalog(req);
@@ -134,6 +135,7 @@ export default async function CategoriesPage(req: CatalogProps) {
       <section className="carousel-list">
         {recent.length > 0 && (
           <CarouselProducts
+            backendUrl={CONFIG_APP.BACKEND_URL}
             headerLink={recent.length > 6 ? { text: "Смотреть все", href: "/recent" } : undefined}
             products={recent}
             title="Вы недавно смотрели"

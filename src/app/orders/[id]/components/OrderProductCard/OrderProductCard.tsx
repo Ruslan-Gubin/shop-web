@@ -16,6 +16,7 @@ type Props = {
   photos: PhotoModel[];
   product_id: number;
   order_status: OrderStatus;
+  backendUrl: string;
 };
 
 export const OrderProductCard = (props: Props) => {
@@ -34,16 +35,12 @@ export const OrderProductCard = (props: Props) => {
         className={styles.imageLink}
         aria-label={props.name || "Перейти к товару"}
       >
-        <ProductCardImage photos={props.photos} />
+        <ProductCardImage backendUrl={props.backendUrl} photos={props.photos} />
       </Link>
 
       <div className={styles.productInfo}>
-        {props.price > 0 && (
-          <span>Цена: {formatterRub.format(props.price)}</span>
-        )}
-        {props.quantity > 0 && (
-          <span>Количество: {props.quantity} шт.</span>
-        )}
+        {props.price > 0 && <span>Цена: {formatterRub.format(props.price)}</span>}
+        {props.quantity > 0 && <span>Количество: {props.quantity} шт.</span>}
         {props.name.length > 0 && <span className={styles.productName}>{props.name}</span>}
         {props.description.length > 0 && (
           <p className={styles.productDescription}>{props.description}</p>

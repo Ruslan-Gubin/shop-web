@@ -1,3 +1,4 @@
+import { CONFIG_APP } from "@/shared/config/config";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
@@ -22,6 +23,7 @@ export default async function HomePage(req: {
       {productsData?.tokens && <UpdateToken tokens={productsData.tokens} />}
       <ErrorList errorsList={[productsData]} />
       <CatalogProducts
+        backendUrl={CONFIG_APP.BACKEND_URL}
         key={patch}
         limit={limit}
         total={totalCount}
