@@ -1,3 +1,4 @@
+import { CONFIG_APP } from "@/shared/config/config";
 import { ButtonBack } from "@/shared/ui/button-back/ButtonBack";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { ErrorList } from "@/views/error-list/ErrorList";
@@ -9,7 +10,6 @@ import { OrderProducts } from "./components/OrderProducts/OrderProducts";
 import { PaidInfo } from "./components/PaidInfo/PaidInfo";
 import { ShortageBlock } from "./components/ShortageBlock/ShortageBlock";
 import styles from "./Page.module.css";
-import { CONFIG_APP } from "@/shared/config/config";
 
 type Props = {
   id: string;

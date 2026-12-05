@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { BreadCrumbs } from "@/shared/ui/breadcrumbs/BreadCrumbs";
@@ -12,7 +13,6 @@ import styles from "./CatalogPage.module.css";
 import { Filter } from "./Categories/Filter/Filter";
 import { SimilarSearch } from "./Categories/SimilarSearch/SimilarSearch";
 import { CatalogWrapper } from "./Categories/Wrapper/Wrapper";
-import { CONFIG_APP } from "@/shared/config/config";
 
 export const generateMetadata = async (req: CatalogProps): Promise<Metadata> =>
   getMetadataCatalog(req);

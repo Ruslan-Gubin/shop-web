@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { getPhoneDisplay } from "@/shared/helpers/getFormattedPhone";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
@@ -10,7 +11,6 @@ import { fetchProfileData } from "./action";
 import { LogoutButton } from "./components/LogoutButton/LogoutButton";
 import { ProfileContent } from "./components/ProfileContent/ProfileContent";
 import styles from "./Profile.module.css";
-import { CONFIG_APP } from "@/shared/config/config";
 
 export default async function ProfilePage() {
   const cookieStore = await cookies();
