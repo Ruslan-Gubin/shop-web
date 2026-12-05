@@ -5,8 +5,8 @@ import { fetchContactsWarehouses } from "@/app/services/contacts/action";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import styles from "./Page.module.css";
 import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
+import styles from "./Page.module.css";
 
 export const metadata: Metadata = {
   title: "О нас — интернет-магазин «Радуга»",
@@ -76,7 +76,7 @@ export default async function AboutPage() {
     <section className="page-wrapper">
       {warehousesData.tokens && <UpdateToken tokens={warehousesData.tokens} />}
       <ErrorList errorsList={[warehousesData]} />
-      <PageHeader title="О нас" />
+      {/* <PageHeader title="О нас" /> */}
 
       <div className={styles.card}>
         <h2 className={styles.sectionTitle}>О нас</h2>

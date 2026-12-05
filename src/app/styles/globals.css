@@ -12,12 +12,14 @@
   --padding-main: 32px;
   --header-size-height: 116px;
   --header-gradient: linear-gradient(
-    90deg,
-    #166534 26%,
-    #0f766e 46%,
-    #1e3a8a 64%,
-    #6b21a8 84%
+    135deg,
+    #002f4d 0%,
+    #064e4e 20%,
+    #002f4d 30%,
+    #064e4e 82%,
+    #002f4d 100%
   );
+
   --content-size-width: 1504px;
   --font-size-h1: 58px;
   --font-size-h2: 24px;
