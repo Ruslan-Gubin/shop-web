@@ -1,3 +1,0 @@
-module.exports=[7571,a=>{"use strict";var b=a.i(87924),c=a.i(28526);a.s(["f",0,({labelText:a,isRect:d,...e})=>(0,b.jsxs)("label",{className:c.default.checkboxLabel,children:[(0,b.jsx)("input",{type:"checkbox",className:`${c.default.checkbox} ${d?c.default.checkboxRect:""}`,...e}),a&&(0,b.jsx)("p",{className:c.default.checkboxTextLabel,children:a})]})])},2880,a=>{a.v(b=>Promise.all(["server/chunks/ssr/node_modules_mapbox-gl_dist_mapbox-gl_0fbaf0glsaz3-.js"].map(b=>a.l(b))).then(()=>b(53311)))},28526,a=>{a.v({checkbox:"aCZgaG_checkbox",checkboxLabel:"aCZgaG_checkboxLabel",checkboxRect:"aCZgaG_checkboxRect"})}];
-
-//# sourceMappingURL=_02226alkkdh79._.js.map

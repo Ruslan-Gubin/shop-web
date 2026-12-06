@@ -1,3 +1,0 @@
-module.exports=[2070,a=>{"use strict";var b=a.i(87924),c=a.i(50944),d=a.i(15003),e=a.i(45299);a.s(["ButtonGoBack",0,a=>{let f=(0,c.useRouter)();return(0,b.jsx)("button",{type:"button",onClick:f.back,className:e.default.buttonBack,children:(0,b.jsx)(d.f,{title:"Назад",size:{height:a.height,width:a.width}})})}])},45299,a=>{a.v({buttonBack:"GoUWca_buttonBack"})}];
-
-//# sourceMappingURL=src_shared_ui_button-go-back_1tm1j0klfmnt-._.js.map

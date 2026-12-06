@@ -1,3 +1,0 @@
-module.exports=[3363,a=>{"use strict";var b=a.i(7997),c=a.i(95936);a.s(["default",0,function(){return(0,b.jsxs)("div",{children:[(0,b.jsx)("h2",{style:{paddingBottom:"var(--padding-content-block)"},children:"По Вашему запросу ничего не найдено"}),(0,b.jsx)(c.default,{style:{position:"relative",top:"14px",width:"200px",paddingInline:"16px",paddingBlock:"12px",backgroundColor:"#A73AFD",borderRadius:"12px",color:"white"},href:"/",children:"На главную"})]})}])},17537,function(a){a.n(a.i(3363))}];
-
-//# sourceMappingURL=src_app_not-found_tsx_1863-sqmkh7ny._.js.map
