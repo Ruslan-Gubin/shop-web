@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import type { WarehouseModel } from "@/app/checkout/action";
-import { fetchContactsWarehouses } from "@/app/services/contacts/action";
-import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
-import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
-import styles from "./Page.module.css";
+import { ServicesCard } from "../components/ServicesCard/ServicesCard";
+import { ServicesContactLink } from "../components/ServicesContactLink/ServicesContactLink";
+import { ServicesList } from "../components/ServicesList/ServicesList";
 
 export const metadata: Metadata = {
   title: "Реквизиты магазина «Радуга»",
@@ -14,133 +11,122 @@ export const metadata: Metadata = {
 };
 
 export default async function RequisitesPage() {
-  const warehousesData = await fetchContactsWarehouses();
-  const warehouses: WarehouseModel[] =
-    warehousesData.status === "success" && warehousesData.data ? warehousesData.data : [];
-
   return (
     <section className="page-wrapper">
-      {warehousesData.tokens && <UpdateToken tokens={warehousesData.tokens} />}
-      <ErrorList errorsList={[warehousesData]} />
-      <PageHeader title="Реквизиты" />
+      <ServicesCard>
+        <h2>Реквизиты</h2>
 
-      <div className={styles.card}>
-        <p className={styles.text}>
+        <p>
           Мы работаем как индивидуальный предприниматель — это позволяет нам оставаться гибкими и
           лично следить за заказами. Все документы и отчётность ведутся в полном соответствии с
           действующим законодательством.
         </p>
 
-        <h3 className={styles.sectionTitle}>Основные сведения</h3>
-        <ul className={styles.list}>
+        <h3>Основные сведения</h3>
+        <ServicesList>
           <li>
-            <span className={styles.itemTitle}>Полное наименование:</span>
-            <span className={styles.itemText}>ИП [недоступно]</span>
+            <strong>Полное наименование:</strong>
+            <p>ИП [недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>ИНН:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>ИНН:</strong>
+            <p>[недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>ОГРНИП:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>ОГРНИП:</strong>
+            <p>[недоступно]</p>
           </li>
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>Контактная и фактическая информация</h3>
-        <ul className={styles.list}>
+        <h3>Контактная и фактическая информация</h3>
+        <ServicesList>
           <li>
-            <span className={styles.itemTitle}>Адрес магазина (место выдачи заказов):</span>{" "}
-            <span className={styles.itemText}>
-              Донецк, Петровский район, ул. Культурная, 2
-            </span>
+            <strong>Адрес магазина (место выдачи заказов):</strong>{" "}
+            <p>Донецк, Петровский район, ул. Культурная, 2</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>Телефон администратора:</span>{" "}
-            <span className={styles.itemText}>
-              <a href="tel:+79493865786" className={styles.phoneBold}>
-                +7 949 386 57 86
-              </a>
-            </span>
+            <strong>Телефон администратора:</strong>{" "}
+            <p>
+              <ServicesContactLink href="tel:+79493865786" text="+7 949 386 57 86" />
+            </p>
           </li>
           <li>
-            <span className={styles.itemTitle}>Электронная почта:</span>
-            <span className={styles.itemText}>
-              <a href="mailto:gubin_ruslan@rambler.ru" className={styles.phoneBold}>
-                gubin_ruslan@rambler.ru
-              </a>
-            </span>
+            <strong>Электронная почта:</strong>
+            <p>
+              <ServicesContactLink
+                href="mailto:gubin_ruslan@rambler.ru"
+                text="gubin_ruslan@rambler.ru"
+              />
+            </p>
           </li>
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>
-          Расчётные реквизиты для безналичных платежей (для юрлиц и оптовых заказов)
-        </h3>
-        <ul className={styles.list}>
+        <h3>Расчётные реквизиты для безналичных платежей (для юрлиц и оптовых заказов)</h3>
+        <ServicesList>
           <li>
-            <span className={styles.itemTitle}>Банк:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>Банк:</strong>
+            <p>[недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>Расчётный счёт:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>Расчётный счёт:</strong>
+            <p>[недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>БИК:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>БИК:</strong>
+            <p>[недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>Корреспондентский счёт:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>Корреспондентский счёт:</strong>
+            <p>[недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>ИНН банка:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>ИНН банка:</strong>
+            <p>[недоступно]</p>
           </li>
           <li>
-            <span className={styles.itemTitle}>КПП банка:</span>
-            <span className={styles.itemText}>[недоступно]</span>
+            <strong>КПП банка:</strong>
+            <p>[недоступно]</p>
           </li>
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>Назначение платежа</h3>
-        <p className={styles.text}>
-          При переводе средств обязательно указывайте в назначении платежа: «Оплата по счёту №[номер]
-          / заказ №[номер заказа]». Это поможет быстрее идентифицировать платёж и избежать задержек.
+        <h3>Назначение платежа</h3>
+        <p>
+          При переводе средств обязательно указывайте в назначении платежа: «Оплата по счёту
+          №[номер] / заказ №[номер заказа]». Это поможет быстрее идентифицировать платёж и избежать
+          задержек.
         </p>
 
-        <h3 className={styles.sectionTitle}>Важная информация</h3>
-        <ul className={styles.list}>
+        <h3>Важная информация</h3>
+        <ServicesList>
           <li>
-            <span className={styles.itemText}>
-              Для розничных покупателей (физлиц) оплата принимается наличными или картой при получении
-              — реквизиты для перевода не требуются.
-            </span>
+            <p>
+              Для розничных покупателей (физлиц) оплата принимается наличными или картой при
+              получении — реквизиты для перевода не требуются.
+            </p>
           </li>
           <li>
-            <span className={styles.itemText}>
-              Для оптовых заказов и безналичной оплаты с юрлицами мы выставляем счёт — запросите его у
-              администратора по телефону или на email.
-            </span>
+            <p>
+              Для оптовых заказов и безналичной оплаты с юрлицами мы выставляем счёт — запросите его
+              у администратора по телефону или на email.
+            </p>
           </li>
           <li>
-            <span className={styles.itemText}>
+            <p>
               Все данные, указанные на сайте, предназначены исключительно для совершения платежей и
               оформления заказов. Мы не передаём реквизиты третьим лицам и соблюдаем требования по
               защите персональных и платёжных данных.
-            </span>
+            </p>
           </li>
           <li>
-            <span className={styles.itemText}>
+            <p>
               Если вы планируете безналичный расчёт или хотите получить счёт для организации —
               свяжитесь с нами, мы всё подготовим и подскажем, как правильно оформить платёж.
-            </span>
+            </p>
           </li>
-        </ul>
+        </ServicesList>
+      </ServicesCard>
 
-      </div>
-
-      <footer className={styles.footer}>
+      <footer>
         <LinkButton href="/" text="Перейти в каталог" />
       </footer>
     </section>

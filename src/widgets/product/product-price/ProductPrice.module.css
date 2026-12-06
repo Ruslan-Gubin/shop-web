@@ -4,6 +4,15 @@
   column-gap: 4px;
 }
 
+.svgContainer {
+  width: 24px;
+  min-width: 24px;
+  color: var(--color-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .priceLineStickyAction {
   @media (max-width: 880px) {
     padding-left: 8px;
@@ -32,15 +41,6 @@
     font-size: 16px;
     line-height: 20px;
   }
-}
-
-.svgContainer {
-  width: 24px;
-  min-width: 24px;
-  color: var(--color-green-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .svgContainerSm {

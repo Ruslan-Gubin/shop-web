@@ -20,7 +20,7 @@
 
 .linkItem {
   font-size: 14px;
-  color: #868695;
+  color: var(--text-color-main);
 
   & a:hover {
     color: var(--color-accent);

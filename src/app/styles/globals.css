@@ -11,15 +11,6 @@
   --gap-info-block: 20px;
   --padding-main: 32px;
   --header-size-height: 116px;
-  --header-gradient: linear-gradient(
-    135deg,
-    #002f4d 0%,
-    #064e4e 20%,
-    #002f4d 30%,
-    #064e4e 82%,
-    #002f4d 100%
-  );
-
   --content-size-width: 1504px;
   --font-size-h1: 58px;
   --font-size-h2: 24px;
@@ -44,6 +35,14 @@
   --padding-header-content: 24px;
   --color-light-gray: #f1f1f5;
   --modal-width: 576px;
+  --header-gradient: linear-gradient(
+    135deg,
+    #002f4d 0%,
+    #064e4e 20%,
+    #002f4d 30%,
+    #064e4e 82%,
+    #002f4d 100%
+  );
   color-scheme: light;
 }
 

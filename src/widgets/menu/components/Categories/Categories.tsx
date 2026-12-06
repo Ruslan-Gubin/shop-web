@@ -112,51 +112,53 @@ export const Categories = (props: Props) => {
       </ul>
       {selectCategory && selectCategory.children.length > 0 && (
         <ul className={styles.nextCategory}>
-          {parentCategory && selectCategory && typeof selectCategory.parent_id === "number" && (
+          <li>
+            {parentCategory && selectCategory && typeof selectCategory.parent_id === "number" && (
+              <button
+                type="button"
+                className={styles.buttonBack}
+                onClick={() => setSelectCategory(parentCategory)}
+              >
+                <BirdSelectIcon className={styles.buttonBackSvg} />
+                <p className={styles.buttonBackText}>{parentCategory.name}</p>
+              </button>
+            )}
+            <h4 className={styles.categoryTitle}>{selectCategory.name}</h4>
             <button
-              type="button"
-              className={styles.buttonBack}
               onClick={() => setSelectCategory(parentCategory)}
+              type="button"
+              className={styles.categoryMobileTitleContainer}
             >
               <BirdSelectIcon className={styles.buttonBackSvg} />
-              <p className={styles.buttonBackText}>{parentCategory.name}</p>
+              <p className={styles.buttonBackText}>{selectCategory.name}</p>
             </button>
-          )}
-          <h4 className={styles.categoryTitle}>{selectCategory.name}</h4>
-          <button
-            onClick={() => setSelectCategory(parentCategory)}
-            type="button"
-            className={styles.categoryMobileTitleContainer}
-          >
-            <BirdSelectIcon className={styles.buttonBackSvg} />
-            <p className={styles.buttonBackText}>{selectCategory.name}</p>
-          </button>
-          {selectCategory.children.map((category) => (
-            <li key={category.id}>
-              {category.children.length > 0 ? (
-                <button
-                  onClick={() =>
-                    category.children.length > 0 && handleClickSecondMenuItem(category.id)
-                  }
-                  type="button"
-                  className={`${styles.categoryLink} ${styles.categoryLinkButton}`}
-                >
-                  <p>{category.name}</p>
-                  <div className={styles.svgContainer}>
-                    <BirdSelectIcon className="" />
-                  </div>
-                </button>
-              ) : (
-                <Link
-                  onClick={handleCloseMenu}
-                  href={`/catalog?category=${category.id}`}
-                  className={styles.categoryLink}
-                >
-                  <p>{category.name}</p>
-                </Link>
-              )}
-            </li>
-          ))}
+            {selectCategory.children.map((category) => (
+              <div key={category.id}>
+                {category.children.length > 0 ? (
+                  <button
+                    onClick={() =>
+                      category.children.length > 0 && handleClickSecondMenuItem(category.id)
+                    }
+                    type="button"
+                    className={`${styles.categoryLink} ${styles.categoryLinkButton}`}
+                  >
+                    <p>{category.name}</p>
+                    <div className={styles.svgContainer}>
+                      <BirdSelectIcon className="" />
+                    </div>
+                  </button>
+                ) : (
+                  <Link
+                    onClick={handleCloseMenu}
+                    href={`/catalog?category=${category.id}`}
+                    className={styles.categoryLink}
+                  >
+                    <p>{category.name}</p>
+                  </Link>
+                )}
+              </div>
+            ))}
+          </li>
         </ul>
       )}
     </>

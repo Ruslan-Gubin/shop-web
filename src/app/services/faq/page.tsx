@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
-import { PageHeader } from "@/shared/ui/page-header/PageHeader";
-import styles from "./Page.module.css";
+import { ServicesCard } from "../components/ServicesCard/ServicesCard";
+import { ServicesList } from "../components/ServicesList/ServicesList";
 
 export const metadata: Metadata = {
   title: "Частые вопросы — магазин «Радуга»",
@@ -65,20 +65,19 @@ const faqs = [
 export default async function FaqPage() {
   return (
     <section className="page-wrapper">
-      <PageHeader title="Частые вопросы" />
-
-      <div className={styles.card}>
-        <ul className={styles.list}>
+      <ServicesCard>
+        <h3>Частые вопросы</h3>
+        <ServicesList>
           {faqs.map((faq) => (
             <li key={faq.question}>
-              <span className={styles.itemTitle}>{faq.question}</span>
-              <span className={styles.itemText}>{faq.answer}</span>
+              <strong>{faq.question}</strong>
+              <p>{faq.answer}</p>
             </li>
           ))}
-        </ul>
-      </div>
+        </ServicesList>
+      </ServicesCard>
 
-      <footer className={styles.footer}>
+      <footer>
         <LinkButton href="/" text="Перейти в каталог" />
       </footer>
     </section>

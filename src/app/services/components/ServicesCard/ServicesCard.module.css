@@ -1,0 +1,13 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--gap-info-block);
+  padding: var(--padding-content-block);
+  border-radius: var(--border-radius-block);
+  background-color: #fff;
+  overflow: hidden;
+
+  & p {
+    line-height: 22px;
+  }
+}

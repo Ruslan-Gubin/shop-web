@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { WarehouseModel } from "@/app/checkout/action";
 import { fetchContactsWarehouses } from "@/app/services/contacts/action";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
-import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
-import styles from "./Page.module.css";
+import { ServicesAddressLink } from "../components/ServicesAddressLink/ServicesAddressLink";
+import { ServicesCard } from "../components/ServicesCard/ServicesCard";
+import { ServicesList } from "../components/ServicesList/ServicesList";
 
 export const metadata: Metadata = {
   title: "О нас — интернет-магазин «Радуга»",
@@ -76,74 +76,72 @@ export default async function AboutPage() {
     <section className="page-wrapper">
       {warehousesData.tokens && <UpdateToken tokens={warehousesData.tokens} />}
       <ErrorList errorsList={[warehousesData]} />
-      {/* <PageHeader title="О нас" /> */}
-
-      <div className={styles.card}>
-        <h2 className={styles.sectionTitle}>О нас</h2>
-        <p className={styles.text}>
+      <ServicesCard>
+        <h2>О нас</h2>
+        <p>
           «Радуга» — магазин в Донецке, который работает для людей уже более 25 лет. За это время
           ассортимент расширился: сегодня он охватывает основные категории повседневного спроса — от
           игрушек и товаров для праздника до хозтоваров, посуды, электротоваров и всего для сада и
           огорода.
         </p>
-        <p className={styles.text}>
+        <p>
           Мы не используем «мифические» акции и не завышаем изначальные цены ради скидок.
           Ассортимент формируется на основе спроса покупателей: поставщики — крупные компании из
           России, а перед поступлением в продажу товар проходит проверку. Если что-то не подошло —
           готовы рассмотреть вопрос возврата индивидуально.
         </p>
-        <p className={styles.text}>
+        <p>
           Нам важно, чтобы покупки были простыми и удобными, а покупатель получил нужный товар без
           спешки и сомнений. Поэтому мы не стремимся к масштабности в ущерб качеству обслуживания и
           дорожим долгосрочным доверием: чтобы в магазин возвращались, а условия оставались
           прозрачными и предсказуемыми.
         </p>
 
-        <h3 className={styles.sectionTitle}>Ассортимент</h3>
-        <ul className={styles.list}>
+        <h3>Ассортимент</h3>
+        <ServicesList>
           {assortment.map((label) => (
             <li key={label}>
-              <span className={styles.itemTitle}>{label}</span>
+              <strong>{label}</strong>
             </li>
           ))}
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>На что мы обращаем внимание</h3>
-        <ul className={styles.list}>
+        <h3>На что мы обращаем внимание</h3>
+        <ServicesList>
           {attention.map((item) => (
             <li key={item.title}>
-              <span className={styles.itemTitle}>{item.title}</span>
-              <span className={styles.itemText}>{item.text}</span>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
             </li>
           ))}
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>Как сделать заказ</h3>
-        <ul className={styles.list}>
+        <h3>Как сделать заказ</h3>
+        <ServicesList>
           {steps.map((step) => (
             <li key={step.title}>
-              <span className={styles.itemTitle}>{step.title}</span>
-              <span className={styles.itemText}>{step.text}</span>
+              <strong>{step.title}</strong>
+              <p>{step.text}</p>
             </li>
           ))}
-        </ul>
+        </ServicesList>
 
-        <p className={styles.text}>
+        <p>
           Если хотите всё увидеть своими глазами — приходите к нам в магазин. Мы с радостью поможем
           с выбором.
         </p>
 
         {targetAddress && (
-          <p className={styles.text}>
+          <p>
             Магазин находится по адресу:{" "}
-            <Link href="/services/contacts" className={styles.addressLink}>
+            <ServicesAddressLink href="/services/contacts">
               {`${targetAddress.place || ""}, ${targetAddress.name}`}
-            </Link>
+            </ServicesAddressLink>
           </p>
         )}
-      </div>
+      </ServicesCard>
 
-      <footer className={styles.footer}>
+      <footer>
         <LinkButton href="/" text="Перейти в каталог" />
       </footer>
     </section>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { WarehouseModel } from "@/app/checkout/action";
 import { fetchContactsWarehouses } from "@/app/services/contacts/action";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
-import { ErrorList } from "@/views/error-list/ErrorList";
-import styles from "./Page.module.css";
-import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
+import { ErrorList } from "@/views/error-list/ErrorList";
+import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
+import { ServicesAddressLink } from "../components/ServicesAddressLink/ServicesAddressLink";
+import { ServicesCard } from "../components/ServicesCard/ServicesCard";
+import { ServicesContactLink } from "../components/ServicesContactLink/ServicesContactLink";
+import { ServicesList } from "../components/ServicesList/ServicesList";
 
 export const metadata: Metadata = {
   title: "Способы оплаты — наличными и картой",
@@ -76,72 +77,69 @@ export default async function PaymentPage() {
     <section className="page-wrapper">
       {warehousesData.tokens && <UpdateToken tokens={warehousesData.tokens} />}
       <ErrorList errorsList={[warehousesData]} />
-      <PageHeader title="Способы оплаты" />
-
-      <div className={styles.card}>
-        <p className={styles.text}>
+      <ServicesCard>
+        <h2>Способы оплаты</h2>
+        <p>
           В нашем магазине вы можете оплатить покупку наличными или банковской картой при получении
           заказа. Онлайн-оплата появится в скором будущем.
         </p>
 
-        <h3 className={styles.sectionTitle}>Доступные способы</h3>
-        <ul className={styles.list}>
+        <h3>Доступные способы</h3>
+        <ServicesList>
           {methods.map((method) => (
             <li key={method.title}>
-              <span className={styles.itemTitle}>{method.title}</span>
-              <span className={styles.itemText}>{method.place}</span>
-              <span className={styles.itemText}>{method.details}</span>
+              <strong>{method.title}</strong>
+              <p>{method.place}</p>
+              <p>{method.details}</p>
             </li>
           ))}
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>Как оплатить заказ</h3>
-        <ul className={styles.list}>
+        <h3>Как оплатить заказ</h3>
+        <ServicesList>
           {steps.map((step) => (
             <li key={step.title}>
-              <span className={styles.itemTitle}>{step.title}</span>
-              <span className={styles.itemText}>{step.text}</span>
+              <strong>{step.title}</strong>
+              <p>{step.text}</p>
             </li>
           ))}
-        </ul>
+        </ServicesList>
 
-        <h3 className={styles.sectionTitle}>Безопасность и гарантии</h3>
-        <ul className={styles.list}>
+        <h3>Безопасность и гарантии</h3>
+        <ServicesList>
           {guarantees.map((item) => (
             <li key={item.title}>
-              <span className={styles.itemTitle}>{item.title}</span>
-              <span className={styles.itemText}>{item.text}</span>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
             </li>
           ))}
-        </ul>
+        </ServicesList>
 
-        <p className={styles.text}>
+        <p>
           Нужна помощь с оплатой или не уверены, какой способ выбрать? можете позвонить на номер
-          телефона{" "}
-          <a href="tel:+79493865786" className={styles.phoneBold}>
-            +7 949 386 57 86
-          </a>
+          телефона <ServicesContactLink href="tel:+79493865786" text="+7 949 386 57 86" />
           или написать на почту{" "}
-          <a href="mailto:gubin_ruslan@rambler.ru" className={styles.phoneBold}>
-            gubin_ruslan@rambler.ru
-          </a>
+          <ServicesContactLink
+            href="mailto:gubin_ruslan@rambler.ru"
+            text="gubin_ruslan@rambler.ru"
+          />
           .
         </p>
         {targetAddress && (
-          <p className={styles.text}>
+          <p>
             Магазин находится по адресу:{" "}
-            <Link href="/services/contacts" className={styles.addressLink}>
+            <ServicesAddressLink href="/services/contacts">
               {`${targetAddress.place || ""}, ${targetAddress.name}`}
-            </Link>
+            </ServicesAddressLink>
           </p>
         )}
-        <p className={styles.text}>
+        <p>
           Если хотите всё увидеть своими глазами — приходите к нам в магазин. Мы с радостью поможем
           с выбором.
         </p>
-      </div>
+      </ServicesCard>
 
-      <footer className={styles.footer}>
+      <footer>
         <LinkButton href="/" text="Перейти в каталог" />
       </footer>
     </section>

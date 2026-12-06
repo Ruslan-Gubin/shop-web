@@ -138,7 +138,6 @@ export const Filter = (props: Props) => {
 
     router.push(updateUrl);
   };
-  console.log("showSort:", props.showSort);
 
   return (
     <section className={styles.filter}>

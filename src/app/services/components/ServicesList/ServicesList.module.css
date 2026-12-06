@@ -1,0 +1,32 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  row-gap: 14px;
+
+  & li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 4px;
+    padding-left: 16px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #999999;
+    }
+  }
+
+  & strong {
+    font-weight: 500;
+  }
+
+  & p {
+    line-height: 20px;
+  }
+}

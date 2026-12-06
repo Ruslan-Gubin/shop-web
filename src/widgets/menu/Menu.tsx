@@ -15,7 +15,7 @@ type Props = {
 
 export const Menu = (props: Props) => {
   const isActiveMenu = menuStore((state) => state.isActiveMenu);
-  const menuRef = useRef<HTMLUListElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -66,12 +66,12 @@ export const Menu = (props: Props) => {
 
   return (
     <section className={isActiveMenu ? `${styles.root} ${styles.rootActive}` : styles.root}>
-      <ul
+      <div
         ref={menuRef}
         className={isActiveMenu ? `${styles.menu} ${styles.menuActive}` : styles.menu}
       >
         <Categories categories={props.categories} />
-      </ul>
+      </div>
     </section>
   );
 };
