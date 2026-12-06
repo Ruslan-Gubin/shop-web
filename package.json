@@ -6,7 +6,8 @@
     "dev": "next dev ",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deploy": "rm -rf .next && next build && rsync -av --delete .next/ root@136.234.25.190:/var/www/shop/web/.next/ && ssh root@136.234.25.190 \"pm2 restart shop-web\""
   },
   "dependencies": {
     "immer": "^10.1.1",

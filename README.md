@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-## будущие правки
+## на странице товара если одна фотка список фоток с багом на планшете и меньше
 
 --
 
