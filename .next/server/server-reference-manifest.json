@@ -1,218 +1,6 @@
 {
   "node": {
-    "00052424e5856fd48faba577b92ae0ace6327979d4": {
-      "workers": {
-        "app/_not-found/page": {
-          "moduleId": 3780,
-          "async": false
-        },
-        "app/basket/page": {
-          "moduleId": 41937,
-          "async": false
-        },
-        "app/brands/[brand_name]/page": {
-          "moduleId": 9425,
-          "async": false
-        },
-        "app/catalog/detail/[id]/page": {
-          "moduleId": 51109,
-          "async": false
-        },
-        "app/catalog/page": {
-          "moduleId": 89317,
-          "async": false
-        },
-        "app/checkout/page": {
-          "moduleId": 40213,
-          "async": false
-        },
-        "app/favorites/page": {
-          "moduleId": 47720,
-          "async": false
-        },
-        "app/orders/[id]/page": {
-          "moduleId": 85857,
-          "async": false
-        },
-        "app/orders/page": {
-          "moduleId": 81272,
-          "async": false
-        },
-        "app/page": {
-          "moduleId": 49708,
-          "async": false
-        },
-        "app/profile/page": {
-          "moduleId": 6490,
-          "async": false
-        },
-        "app/profile/settings/page": {
-          "moduleId": 40687,
-          "async": false
-        },
-        "app/questions/[product_id]/page": {
-          "moduleId": 48686,
-          "async": false
-        },
-        "app/recent/page": {
-          "moduleId": 92764,
-          "async": false
-        },
-        "app/reviews/[product_id]/page": {
-          "moduleId": 85489,
-          "async": false
-        },
-        "app/services/about/page": {
-          "moduleId": 69187,
-          "async": false
-        },
-        "app/services/contacts/page": {
-          "moduleId": 80210,
-          "async": false
-        },
-        "app/services/faq/page": {
-          "moduleId": 11506,
-          "async": false
-        },
-        "app/services/payment/page": {
-          "moduleId": 56932,
-          "async": false
-        },
-        "app/services/requisites/page": {
-          "moduleId": 29735,
-          "async": false
-        },
-        "app/services/return/page": {
-          "moduleId": 55168,
-          "async": false
-        },
-        "app/sign-in/page": {
-          "moduleId": 3818,
-          "async": false
-        },
-        "app/user-reviews/page": {
-          "moduleId": 67295,
-          "async": false
-        },
-        "app/user-reviews/questions/[id]/page": {
-          "moduleId": 38193,
-          "async": false
-        },
-        "app/user-reviews/review/[id]/page": {
-          "moduleId": 92659,
-          "async": false
-        }
-      },
-      "filename": "src/app/action.ts",
-      "exportedName": "fetchConnect"
-    },
-    "0074cb0be7fb9ecf233ce2c767ec34f5327052d957": {
-      "workers": {
-        "app/_not-found/page": {
-          "moduleId": 3780,
-          "async": false
-        },
-        "app/basket/page": {
-          "moduleId": 41937,
-          "async": false
-        },
-        "app/brands/[brand_name]/page": {
-          "moduleId": 9425,
-          "async": false
-        },
-        "app/catalog/detail/[id]/page": {
-          "moduleId": 51109,
-          "async": false
-        },
-        "app/catalog/page": {
-          "moduleId": 89317,
-          "async": false
-        },
-        "app/checkout/page": {
-          "moduleId": 40213,
-          "async": false
-        },
-        "app/favorites/page": {
-          "moduleId": 47720,
-          "async": false
-        },
-        "app/orders/[id]/page": {
-          "moduleId": 85857,
-          "async": false
-        },
-        "app/orders/page": {
-          "moduleId": 81272,
-          "async": false
-        },
-        "app/page": {
-          "moduleId": 49708,
-          "async": false
-        },
-        "app/profile/page": {
-          "moduleId": 6490,
-          "async": false
-        },
-        "app/profile/settings/page": {
-          "moduleId": 40687,
-          "async": false
-        },
-        "app/questions/[product_id]/page": {
-          "moduleId": 48686,
-          "async": false
-        },
-        "app/recent/page": {
-          "moduleId": 92764,
-          "async": false
-        },
-        "app/reviews/[product_id]/page": {
-          "moduleId": 85489,
-          "async": false
-        },
-        "app/services/about/page": {
-          "moduleId": 69187,
-          "async": false
-        },
-        "app/services/contacts/page": {
-          "moduleId": 80210,
-          "async": false
-        },
-        "app/services/faq/page": {
-          "moduleId": 11506,
-          "async": false
-        },
-        "app/services/payment/page": {
-          "moduleId": 56932,
-          "async": false
-        },
-        "app/services/requisites/page": {
-          "moduleId": 29735,
-          "async": false
-        },
-        "app/services/return/page": {
-          "moduleId": 55168,
-          "async": false
-        },
-        "app/sign-in/page": {
-          "moduleId": 3818,
-          "async": false
-        },
-        "app/user-reviews/page": {
-          "moduleId": 67295,
-          "async": false
-        },
-        "app/user-reviews/questions/[id]/page": {
-          "moduleId": 38193,
-          "async": false
-        },
-        "app/user-reviews/review/[id]/page": {
-          "moduleId": 92659,
-          "async": false
-        }
-      },
-      "filename": "src/app/action.ts",
-      "exportedName": "fetchPopularSearchAction"
-    },
-    "007e9a95d6751ca3684095c182fdd086157a79138d": {
+    "0058bf245d7304284d098ff1c59d70bebec2622986": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -318,7 +106,7 @@
       "filename": "src/app/action.ts",
       "exportedName": "logoutAction"
     },
-    "00ebc85cb8399476a836accb30b2e4ab61412dbf5d": {
+    "008e97a5e9554d298d312ea87ef1f8ed703b47c843": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -424,7 +212,219 @@
       "filename": "src/app/action.ts",
       "exportedName": "fetchCategories"
     },
-    "4066e4caa8c74359924ddebb84899577aa84ed8b8d": {
+    "00cefd45d047cc01f6d96f520222f6b84a6b4b4e6b": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 3780,
+          "async": false
+        },
+        "app/basket/page": {
+          "moduleId": 41937,
+          "async": false
+        },
+        "app/brands/[brand_name]/page": {
+          "moduleId": 9425,
+          "async": false
+        },
+        "app/catalog/detail/[id]/page": {
+          "moduleId": 51109,
+          "async": false
+        },
+        "app/catalog/page": {
+          "moduleId": 89317,
+          "async": false
+        },
+        "app/checkout/page": {
+          "moduleId": 40213,
+          "async": false
+        },
+        "app/favorites/page": {
+          "moduleId": 47720,
+          "async": false
+        },
+        "app/orders/[id]/page": {
+          "moduleId": 85857,
+          "async": false
+        },
+        "app/orders/page": {
+          "moduleId": 81272,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 49708,
+          "async": false
+        },
+        "app/profile/page": {
+          "moduleId": 6490,
+          "async": false
+        },
+        "app/profile/settings/page": {
+          "moduleId": 40687,
+          "async": false
+        },
+        "app/questions/[product_id]/page": {
+          "moduleId": 48686,
+          "async": false
+        },
+        "app/recent/page": {
+          "moduleId": 92764,
+          "async": false
+        },
+        "app/reviews/[product_id]/page": {
+          "moduleId": 85489,
+          "async": false
+        },
+        "app/services/about/page": {
+          "moduleId": 69187,
+          "async": false
+        },
+        "app/services/contacts/page": {
+          "moduleId": 80210,
+          "async": false
+        },
+        "app/services/faq/page": {
+          "moduleId": 11506,
+          "async": false
+        },
+        "app/services/payment/page": {
+          "moduleId": 56932,
+          "async": false
+        },
+        "app/services/requisites/page": {
+          "moduleId": 29735,
+          "async": false
+        },
+        "app/services/return/page": {
+          "moduleId": 55168,
+          "async": false
+        },
+        "app/sign-in/page": {
+          "moduleId": 3818,
+          "async": false
+        },
+        "app/user-reviews/page": {
+          "moduleId": 67295,
+          "async": false
+        },
+        "app/user-reviews/questions/[id]/page": {
+          "moduleId": 38193,
+          "async": false
+        },
+        "app/user-reviews/review/[id]/page": {
+          "moduleId": 92659,
+          "async": false
+        }
+      },
+      "filename": "src/app/action.ts",
+      "exportedName": "fetchConnect"
+    },
+    "00d6d628dc22f31ebcdfae0072afd1f474588231cd": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 3780,
+          "async": false
+        },
+        "app/basket/page": {
+          "moduleId": 41937,
+          "async": false
+        },
+        "app/brands/[brand_name]/page": {
+          "moduleId": 9425,
+          "async": false
+        },
+        "app/catalog/detail/[id]/page": {
+          "moduleId": 51109,
+          "async": false
+        },
+        "app/catalog/page": {
+          "moduleId": 89317,
+          "async": false
+        },
+        "app/checkout/page": {
+          "moduleId": 40213,
+          "async": false
+        },
+        "app/favorites/page": {
+          "moduleId": 47720,
+          "async": false
+        },
+        "app/orders/[id]/page": {
+          "moduleId": 85857,
+          "async": false
+        },
+        "app/orders/page": {
+          "moduleId": 81272,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 49708,
+          "async": false
+        },
+        "app/profile/page": {
+          "moduleId": 6490,
+          "async": false
+        },
+        "app/profile/settings/page": {
+          "moduleId": 40687,
+          "async": false
+        },
+        "app/questions/[product_id]/page": {
+          "moduleId": 48686,
+          "async": false
+        },
+        "app/recent/page": {
+          "moduleId": 92764,
+          "async": false
+        },
+        "app/reviews/[product_id]/page": {
+          "moduleId": 85489,
+          "async": false
+        },
+        "app/services/about/page": {
+          "moduleId": 69187,
+          "async": false
+        },
+        "app/services/contacts/page": {
+          "moduleId": 80210,
+          "async": false
+        },
+        "app/services/faq/page": {
+          "moduleId": 11506,
+          "async": false
+        },
+        "app/services/payment/page": {
+          "moduleId": 56932,
+          "async": false
+        },
+        "app/services/requisites/page": {
+          "moduleId": 29735,
+          "async": false
+        },
+        "app/services/return/page": {
+          "moduleId": 55168,
+          "async": false
+        },
+        "app/sign-in/page": {
+          "moduleId": 3818,
+          "async": false
+        },
+        "app/user-reviews/page": {
+          "moduleId": 67295,
+          "async": false
+        },
+        "app/user-reviews/questions/[id]/page": {
+          "moduleId": 38193,
+          "async": false
+        },
+        "app/user-reviews/review/[id]/page": {
+          "moduleId": 92659,
+          "async": false
+        }
+      },
+      "filename": "src/app/action.ts",
+      "exportedName": "fetchPopularSearchAction"
+    },
+    "40051375840cb2ba266657157191caa0442b1364f4": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -530,219 +530,7 @@
       "filename": "src/app/action.ts",
       "exportedName": "fetchProductPrices"
     },
-    "40a0e78b8ed369e007ce02b1f19a5b277bf32231db": {
-      "workers": {
-        "app/_not-found/page": {
-          "moduleId": 3780,
-          "async": false
-        },
-        "app/basket/page": {
-          "moduleId": 41937,
-          "async": false
-        },
-        "app/brands/[brand_name]/page": {
-          "moduleId": 9425,
-          "async": false
-        },
-        "app/catalog/detail/[id]/page": {
-          "moduleId": 51109,
-          "async": false
-        },
-        "app/catalog/page": {
-          "moduleId": 89317,
-          "async": false
-        },
-        "app/checkout/page": {
-          "moduleId": 40213,
-          "async": false
-        },
-        "app/favorites/page": {
-          "moduleId": 47720,
-          "async": false
-        },
-        "app/orders/[id]/page": {
-          "moduleId": 85857,
-          "async": false
-        },
-        "app/orders/page": {
-          "moduleId": 81272,
-          "async": false
-        },
-        "app/page": {
-          "moduleId": 49708,
-          "async": false
-        },
-        "app/profile/page": {
-          "moduleId": 6490,
-          "async": false
-        },
-        "app/profile/settings/page": {
-          "moduleId": 40687,
-          "async": false
-        },
-        "app/questions/[product_id]/page": {
-          "moduleId": 48686,
-          "async": false
-        },
-        "app/recent/page": {
-          "moduleId": 92764,
-          "async": false
-        },
-        "app/reviews/[product_id]/page": {
-          "moduleId": 85489,
-          "async": false
-        },
-        "app/services/about/page": {
-          "moduleId": 69187,
-          "async": false
-        },
-        "app/services/contacts/page": {
-          "moduleId": 80210,
-          "async": false
-        },
-        "app/services/faq/page": {
-          "moduleId": 11506,
-          "async": false
-        },
-        "app/services/payment/page": {
-          "moduleId": 56932,
-          "async": false
-        },
-        "app/services/requisites/page": {
-          "moduleId": 29735,
-          "async": false
-        },
-        "app/services/return/page": {
-          "moduleId": 55168,
-          "async": false
-        },
-        "app/sign-in/page": {
-          "moduleId": 3818,
-          "async": false
-        },
-        "app/user-reviews/page": {
-          "moduleId": 67295,
-          "async": false
-        },
-        "app/user-reviews/questions/[id]/page": {
-          "moduleId": 38193,
-          "async": false
-        },
-        "app/user-reviews/review/[id]/page": {
-          "moduleId": 92659,
-          "async": false
-        }
-      },
-      "filename": "src/app/action.ts",
-      "exportedName": "fetchProductSpecifications"
-    },
-    "40b37624755de394f1556a55c5f7f07b1659eb84a4": {
-      "workers": {
-        "app/_not-found/page": {
-          "moduleId": 3780,
-          "async": false
-        },
-        "app/basket/page": {
-          "moduleId": 41937,
-          "async": false
-        },
-        "app/brands/[brand_name]/page": {
-          "moduleId": 9425,
-          "async": false
-        },
-        "app/catalog/detail/[id]/page": {
-          "moduleId": 51109,
-          "async": false
-        },
-        "app/catalog/page": {
-          "moduleId": 89317,
-          "async": false
-        },
-        "app/checkout/page": {
-          "moduleId": 40213,
-          "async": false
-        },
-        "app/favorites/page": {
-          "moduleId": 47720,
-          "async": false
-        },
-        "app/orders/[id]/page": {
-          "moduleId": 85857,
-          "async": false
-        },
-        "app/orders/page": {
-          "moduleId": 81272,
-          "async": false
-        },
-        "app/page": {
-          "moduleId": 49708,
-          "async": false
-        },
-        "app/profile/page": {
-          "moduleId": 6490,
-          "async": false
-        },
-        "app/profile/settings/page": {
-          "moduleId": 40687,
-          "async": false
-        },
-        "app/questions/[product_id]/page": {
-          "moduleId": 48686,
-          "async": false
-        },
-        "app/recent/page": {
-          "moduleId": 92764,
-          "async": false
-        },
-        "app/reviews/[product_id]/page": {
-          "moduleId": 85489,
-          "async": false
-        },
-        "app/services/about/page": {
-          "moduleId": 69187,
-          "async": false
-        },
-        "app/services/contacts/page": {
-          "moduleId": 80210,
-          "async": false
-        },
-        "app/services/faq/page": {
-          "moduleId": 11506,
-          "async": false
-        },
-        "app/services/payment/page": {
-          "moduleId": 56932,
-          "async": false
-        },
-        "app/services/requisites/page": {
-          "moduleId": 29735,
-          "async": false
-        },
-        "app/services/return/page": {
-          "moduleId": 55168,
-          "async": false
-        },
-        "app/sign-in/page": {
-          "moduleId": 3818,
-          "async": false
-        },
-        "app/user-reviews/page": {
-          "moduleId": 67295,
-          "async": false
-        },
-        "app/user-reviews/questions/[id]/page": {
-          "moduleId": 38193,
-          "async": false
-        },
-        "app/user-reviews/review/[id]/page": {
-          "moduleId": 92659,
-          "async": false
-        }
-      },
-      "filename": "src/app/action.ts",
-      "exportedName": "fetchProductStocks"
-    },
-    "40d337ae1070c44b1cacd392f525d4c0aa8aa5e13b": {
+    "402ef03614287b979ee61cd296caa764b29cf37968": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -848,7 +636,219 @@
       "filename": "src/app/action.ts",
       "exportedName": "fetchSuggestionsAction"
     },
-    "40f537cae780c8a2bf51eb4749dc4ad8005d1b1ce3": {
+    "40337e82e369036f7d8eb639b443649a5810ff0bee": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 3780,
+          "async": false
+        },
+        "app/basket/page": {
+          "moduleId": 41937,
+          "async": false
+        },
+        "app/brands/[brand_name]/page": {
+          "moduleId": 9425,
+          "async": false
+        },
+        "app/catalog/detail/[id]/page": {
+          "moduleId": 51109,
+          "async": false
+        },
+        "app/catalog/page": {
+          "moduleId": 89317,
+          "async": false
+        },
+        "app/checkout/page": {
+          "moduleId": 40213,
+          "async": false
+        },
+        "app/favorites/page": {
+          "moduleId": 47720,
+          "async": false
+        },
+        "app/orders/[id]/page": {
+          "moduleId": 85857,
+          "async": false
+        },
+        "app/orders/page": {
+          "moduleId": 81272,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 49708,
+          "async": false
+        },
+        "app/profile/page": {
+          "moduleId": 6490,
+          "async": false
+        },
+        "app/profile/settings/page": {
+          "moduleId": 40687,
+          "async": false
+        },
+        "app/questions/[product_id]/page": {
+          "moduleId": 48686,
+          "async": false
+        },
+        "app/recent/page": {
+          "moduleId": 92764,
+          "async": false
+        },
+        "app/reviews/[product_id]/page": {
+          "moduleId": 85489,
+          "async": false
+        },
+        "app/services/about/page": {
+          "moduleId": 69187,
+          "async": false
+        },
+        "app/services/contacts/page": {
+          "moduleId": 80210,
+          "async": false
+        },
+        "app/services/faq/page": {
+          "moduleId": 11506,
+          "async": false
+        },
+        "app/services/payment/page": {
+          "moduleId": 56932,
+          "async": false
+        },
+        "app/services/requisites/page": {
+          "moduleId": 29735,
+          "async": false
+        },
+        "app/services/return/page": {
+          "moduleId": 55168,
+          "async": false
+        },
+        "app/sign-in/page": {
+          "moduleId": 3818,
+          "async": false
+        },
+        "app/user-reviews/page": {
+          "moduleId": 67295,
+          "async": false
+        },
+        "app/user-reviews/questions/[id]/page": {
+          "moduleId": 38193,
+          "async": false
+        },
+        "app/user-reviews/review/[id]/page": {
+          "moduleId": 92659,
+          "async": false
+        }
+      },
+      "filename": "src/app/action.ts",
+      "exportedName": "fetchProductStocks"
+    },
+    "405b18daebfa6e21a93c77b2ce946bf64afe5d4455": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 3780,
+          "async": false
+        },
+        "app/basket/page": {
+          "moduleId": 41937,
+          "async": false
+        },
+        "app/brands/[brand_name]/page": {
+          "moduleId": 9425,
+          "async": false
+        },
+        "app/catalog/detail/[id]/page": {
+          "moduleId": 51109,
+          "async": false
+        },
+        "app/catalog/page": {
+          "moduleId": 89317,
+          "async": false
+        },
+        "app/checkout/page": {
+          "moduleId": 40213,
+          "async": false
+        },
+        "app/favorites/page": {
+          "moduleId": 47720,
+          "async": false
+        },
+        "app/orders/[id]/page": {
+          "moduleId": 85857,
+          "async": false
+        },
+        "app/orders/page": {
+          "moduleId": 81272,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 49708,
+          "async": false
+        },
+        "app/profile/page": {
+          "moduleId": 6490,
+          "async": false
+        },
+        "app/profile/settings/page": {
+          "moduleId": 40687,
+          "async": false
+        },
+        "app/questions/[product_id]/page": {
+          "moduleId": 48686,
+          "async": false
+        },
+        "app/recent/page": {
+          "moduleId": 92764,
+          "async": false
+        },
+        "app/reviews/[product_id]/page": {
+          "moduleId": 85489,
+          "async": false
+        },
+        "app/services/about/page": {
+          "moduleId": 69187,
+          "async": false
+        },
+        "app/services/contacts/page": {
+          "moduleId": 80210,
+          "async": false
+        },
+        "app/services/faq/page": {
+          "moduleId": 11506,
+          "async": false
+        },
+        "app/services/payment/page": {
+          "moduleId": 56932,
+          "async": false
+        },
+        "app/services/requisites/page": {
+          "moduleId": 29735,
+          "async": false
+        },
+        "app/services/return/page": {
+          "moduleId": 55168,
+          "async": false
+        },
+        "app/sign-in/page": {
+          "moduleId": 3818,
+          "async": false
+        },
+        "app/user-reviews/page": {
+          "moduleId": 67295,
+          "async": false
+        },
+        "app/user-reviews/questions/[id]/page": {
+          "moduleId": 38193,
+          "async": false
+        },
+        "app/user-reviews/review/[id]/page": {
+          "moduleId": 92659,
+          "async": false
+        }
+      },
+      "filename": "src/app/action.ts",
+      "exportedName": "fetchProductSpecifications"
+    },
+    "40930dbe259dd52a91fddc02ffd2bacdf21daf0c41": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -954,7 +954,7 @@
       "filename": "src/app/action.ts",
       "exportedName": "fetchProduct"
     },
-    "601710e5299ee5d4412cba1b707ea41adc9baabd45": {
+    "60d0da7cf762cd05901460693d12727aa3cca67aae": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -1060,7 +1060,7 @@
       "filename": "src/app/action.ts",
       "exportedName": "fetchProductsMainPage"
     },
-    "70e20b1332160a307f7235f123a031400c94a0a995": {
+    "703ecc98e80ca6332ee7e140f82d86bec5fc3051e0": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -1166,7 +1166,7 @@
       "filename": "src/app/action.ts",
       "exportedName": "fetchProductQuestions"
     },
-    "40d0a9acb9f023fce3cb9ed58f91914da0d48aa3d6": {
+    "40a6679ad9d3d22e539b65d7077b4720599d097b7e": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -1272,7 +1272,7 @@
       "filename": "src/shared/fetch-api/baseApi.ts",
       "exportedName": "baseFetch"
     },
-    "404c4aa310a9798a086f5c937f34613eb218e783eb": {
+    "40baaab82a1966b5bb4b17f40eaaed1f47955a5780": {
       "workers": {
         "app/_not-found/page": {
           "moduleId": 3780,
@@ -1378,7 +1378,7 @@
       "filename": "src/shared/fetch-api/utils.ts",
       "exportedName": "fetchRefreshToken"
     },
-    "004afce8979e86b93c7d8ae41fc611953c7bc1ae53": {
+    "009f0757394276c7cf573fca7fc6b38e971890339e": {
       "workers": {
         "app/basket/page": {
           "moduleId": 41937,
@@ -1388,7 +1388,7 @@
       "filename": "src/app/basket/action.ts",
       "exportedName": "revalidateBasketAction"
     },
-    "70b61c9b3de183cc3ee6188f5ebf5845983a355ed6": {
+    "705f684601c71871cb3e8a88ee30abd1cf33be9233": {
       "workers": {
         "app/basket/page": {
           "moduleId": 41937,
@@ -1398,7 +1398,7 @@
       "filename": "src/app/basket/action.ts",
       "exportedName": "fetchBasketData"
     },
-    "402f2a7d04e89996c658b6de5c56c0ace4e86104b4": {
+    "4058b0e3cbd6d68ef0a4b7a1578bca4f533895697f": {
       "workers": {
         "app/basket/page": {
           "moduleId": 41937,
@@ -1412,21 +1412,7 @@
       "filename": "src/app/checkout/action.ts",
       "exportedName": "fetchForwardAction"
     },
-    "403925b4fffc03e9a176573a1aaced586118e06909": {
-      "workers": {
-        "app/basket/page": {
-          "moduleId": 41937,
-          "async": false
-        },
-        "app/checkout/page": {
-          "moduleId": 40213,
-          "async": false
-        }
-      },
-      "filename": "src/app/checkout/action.ts",
-      "exportedName": "checkingBalanceAction"
-    },
-    "407316262890965299ebec54403f81002e9770d9e1": {
+    "40655fdeb69f24f7e633b6f6350f64e5b9d390c174": {
       "workers": {
         "app/basket/page": {
           "moduleId": 41937,
@@ -1440,7 +1426,21 @@
       "filename": "src/app/checkout/action.ts",
       "exportedName": "createOrderAction"
     },
-    "6017a69fc9ff8e3812c462c9d565be7b71c205e824": {
+    "40d1cec3a95b3e72f6db9dc08a5384ae51e95e6627": {
+      "workers": {
+        "app/basket/page": {
+          "moduleId": 41937,
+          "async": false
+        },
+        "app/checkout/page": {
+          "moduleId": 40213,
+          "async": false
+        }
+      },
+      "filename": "src/app/checkout/action.ts",
+      "exportedName": "checkingBalanceAction"
+    },
+    "601acf8d5408593d9d6fb7c6f73342be6e27f336cd": {
       "workers": {
         "app/basket/page": {
           "moduleId": 41937,
@@ -1454,7 +1454,7 @@
       "filename": "src/app/checkout/action.ts",
       "exportedName": "fetchReverseAction"
     },
-    "7050a48a1d58fc3222575dca8dfdd165ade245b1bd": {
+    "7033257ec9d40396b03a83e1a7c41ebdd2e6344bdb": {
       "workers": {
         "app/basket/page": {
           "moduleId": 41937,
@@ -1468,7 +1468,7 @@
       "filename": "src/app/checkout/action.ts",
       "exportedName": "fetchCheckoutData"
     },
-    "7ec030fdf403e6f7d503b9caade6c99c818a5317b1": {
+    "7e5aebf28abeb63192794f59de86df4b728a4d69eb": {
       "workers": {
         "app/brands/[brand_name]/page": {
           "moduleId": 9425,
@@ -1478,59 +1478,7 @@
       "filename": "src/app/brands/[brand_name]/action.ts",
       "exportedName": "fetchBrandData"
     },
-    "4094654eec326ed3feb26e3a65d8eb00ac28f94739": {
-      "workers": {
-        "app/catalog/detail/[id]/page": {
-          "moduleId": 51109,
-          "async": false
-        },
-        "app/questions/[product_id]/page": {
-          "moduleId": 48686,
-          "async": false
-        },
-        "app/reviews/[product_id]/page": {
-          "moduleId": 85489,
-          "async": false
-        },
-        "app/user-reviews/questions/[id]/page": {
-          "moduleId": 38193,
-          "async": false
-        },
-        "app/user-reviews/review/[id]/page": {
-          "moduleId": 92659,
-          "async": false
-        }
-      },
-      "filename": "src/app/catalog/detail/[id]/action.ts",
-      "exportedName": "createReviewAction"
-    },
-    "40a9f8996ac53b645a7cad18afc48f5921090120ef": {
-      "workers": {
-        "app/catalog/detail/[id]/page": {
-          "moduleId": 51109,
-          "async": false
-        },
-        "app/questions/[product_id]/page": {
-          "moduleId": 48686,
-          "async": false
-        },
-        "app/reviews/[product_id]/page": {
-          "moduleId": 85489,
-          "async": false
-        },
-        "app/user-reviews/questions/[id]/page": {
-          "moduleId": 38193,
-          "async": false
-        },
-        "app/user-reviews/review/[id]/page": {
-          "moduleId": 92659,
-          "async": false
-        }
-      },
-      "filename": "src/app/catalog/detail/[id]/action.ts",
-      "exportedName": "getMetadataProductDetail"
-    },
-    "40e36c57b003138b11e983017cf3c2d15587665905": {
+    "4015a372744cce7a11bffceee935c031df4ea67ce8": {
       "workers": {
         "app/catalog/detail/[id]/page": {
           "moduleId": 51109,
@@ -1556,7 +1504,59 @@
       "filename": "src/app/catalog/detail/[id]/action.ts",
       "exportedName": "deleteReviewAction"
     },
-    "60a2a07a9def7b524c412c8554fb715f3057441c34": {
+    "4048b2c2213f5213523d5a3f8e7836309a7ebec074": {
+      "workers": {
+        "app/catalog/detail/[id]/page": {
+          "moduleId": 51109,
+          "async": false
+        },
+        "app/questions/[product_id]/page": {
+          "moduleId": 48686,
+          "async": false
+        },
+        "app/reviews/[product_id]/page": {
+          "moduleId": 85489,
+          "async": false
+        },
+        "app/user-reviews/questions/[id]/page": {
+          "moduleId": 38193,
+          "async": false
+        },
+        "app/user-reviews/review/[id]/page": {
+          "moduleId": 92659,
+          "async": false
+        }
+      },
+      "filename": "src/app/catalog/detail/[id]/action.ts",
+      "exportedName": "createReviewAction"
+    },
+    "40645f74779443a7d33845ad02a7fbe676e09ea7ad": {
+      "workers": {
+        "app/catalog/detail/[id]/page": {
+          "moduleId": 51109,
+          "async": false
+        },
+        "app/questions/[product_id]/page": {
+          "moduleId": 48686,
+          "async": false
+        },
+        "app/reviews/[product_id]/page": {
+          "moduleId": 85489,
+          "async": false
+        },
+        "app/user-reviews/questions/[id]/page": {
+          "moduleId": 38193,
+          "async": false
+        },
+        "app/user-reviews/review/[id]/page": {
+          "moduleId": 92659,
+          "async": false
+        }
+      },
+      "filename": "src/app/catalog/detail/[id]/action.ts",
+      "exportedName": "getMetadataProductDetail"
+    },
+    "605a2acc9b56c1172ccbf632c33c558fdd8b23d107": {
       "workers": {
         "app/catalog/detail/[id]/page": {
           "moduleId": 51109,
@@ -1582,7 +1582,7 @@
       "filename": "src/app/catalog/detail/[id]/action.ts",
       "exportedName": "createQuestionAction"
     },
-    "60f321e5644ba0c2b470b23c21f16efa57ef776b80": {
+    "60917e948c50d2be7a4aaf761dd7bd2a2b49d007cf": {
       "workers": {
         "app/catalog/detail/[id]/page": {
           "moduleId": 51109,
@@ -1608,7 +1608,7 @@
       "filename": "src/app/catalog/detail/[id]/action.ts",
       "exportedName": "editReviewAction"
     },
-    "7c137f3a1b1c9be87d92904705b21ff95a40a1b686": {
+    "7ce278e47c409a218e9f214388d720edf88f70176e": {
       "workers": {
         "app/catalog/detail/[id]/page": {
           "moduleId": 51109,
@@ -1634,7 +1634,7 @@
       "filename": "src/app/catalog/detail/[id]/action.ts",
       "exportedName": "fetchProductDetail"
     },
-    "00e4f4b32e6278583d67829a02b83091456feaa258": {
+    "00b6f8ad4b2b6fb83b2f65acb824ee2775bff4e98a": {
       "workers": {
         "app/checkout/page": {
           "moduleId": 40213,
@@ -1644,21 +1644,7 @@
       "filename": "src/app/checkout/page.tsx",
       "exportedName": "default"
     },
-    "407d564797fd21ae0a482c915490c3ed0ce248ee99": {
-      "workers": {
-        "app/orders/[id]/page": {
-          "moduleId": 85857,
-          "async": false
-        },
-        "app/orders/page": {
-          "moduleId": 81272,
-          "async": false
-        }
-      },
-      "filename": "src/app/orders/action.ts",
-      "exportedName": "acceptShortageAction"
-    },
-    "40a1a54336509af6b00355c943c29af4794f411853": {
+    "40034d05f365614cae9f6ebc6d29c34965a5484e9d": {
       "workers": {
         "app/orders/[id]/page": {
           "moduleId": 85857,
@@ -1672,7 +1658,21 @@
       "filename": "src/app/orders/action.ts",
       "exportedName": "fetchOrderDetailData"
     },
-    "603a1a431ebd9585bcd467a732d3f6ec4903e3e073": {
+    "40c5ba08d1d76c2e0fc94298cfa99183618a2e4c15": {
+      "workers": {
+        "app/orders/[id]/page": {
+          "moduleId": 85857,
+          "async": false
+        },
+        "app/orders/page": {
+          "moduleId": 81272,
+          "async": false
+        }
+      },
+      "filename": "src/app/orders/action.ts",
+      "exportedName": "acceptShortageAction"
+    },
+    "6039ee36917f2e74a7136da8d4d431ed5a012dc111": {
       "workers": {
         "app/orders/[id]/page": {
           "moduleId": 85857,
@@ -1686,7 +1686,7 @@
       "filename": "src/app/orders/action.ts",
       "exportedName": "rejectOrderAction"
     },
-    "708a1175941582fd86587c6b53952b4ad1aa52b90c": {
+    "70a9869e40a2ac85d278b5ed5040b997822dbfe40d": {
       "workers": {
         "app/orders/[id]/page": {
           "moduleId": 85857,
@@ -1700,7 +1700,7 @@
       "filename": "src/app/orders/action.ts",
       "exportedName": "fetchOrdersData"
     },
-    "001846dc31532ae972818ea4640cf8d608124d9320": {
+    "00563b1f8de3954ec2274124c58189362ce30c0157": {
       "workers": {
         "app/profile/settings/page": {
           "moduleId": 40687,
@@ -1710,17 +1710,7 @@
       "filename": "src/app/profile/settings/action.ts",
       "exportedName": "deleteAvatarAction"
     },
-    "400076a17428894abd38b6503fd22b4200103ce401": {
-      "workers": {
-        "app/profile/settings/page": {
-          "moduleId": 40687,
-          "async": false
-        }
-      },
-      "filename": "src/app/profile/settings/action.ts",
-      "exportedName": "changeUserPasswordAction"
-    },
-    "403d3d3121e34a273f8ef489f66834c1b2abf68dbc": {
+    "4060c751265cf23162d89896d66c91f561085853f7": {
       "workers": {
         "app/profile/settings/page": {
           "moduleId": 40687,
@@ -1730,7 +1720,17 @@
       "filename": "src/app/profile/settings/action.ts",
       "exportedName": "changeUserDataAction"
     },
-    "40b0284b5d0219499fe9bdf77492d54b706c174d47": {
+    "408f6e365d94cff8b9ea80d2c2933bf7796b6158d7": {
+      "workers": {
+        "app/profile/settings/page": {
+          "moduleId": 40687,
+          "async": false
+        }
+      },
+      "filename": "src/app/profile/settings/action.ts",
+      "exportedName": "changeUserPasswordAction"
+    },
+    "40e0005abc6499956f9fd1dbe64133e06a3edd7e09": {
       "workers": {
         "app/profile/settings/page": {
           "moduleId": 40687,
@@ -1740,7 +1740,7 @@
       "filename": "src/app/profile/settings/action.ts",
       "exportedName": "uploadAvatarAction"
     },
-    "00ae55a2f91e7ca912f8a2e2b10c5bdad655846bfc": {
+    "009f06691727e41f57f12afe925977ac5d8f834e92": {
       "workers": {
         "app/sign-in/page": {
           "moduleId": 3818,
@@ -1750,7 +1750,7 @@
       "filename": "src/app/sign-in/page.tsx",
       "exportedName": "default"
     },
-    "00c472ece4520add096cd480a39d9cc6bfad12ac44": {
+    "00bd725c00ab66b1839d4bbbee1cf79e1e7fbc6921": {
       "workers": {
         "app/sign-in/page": {
           "moduleId": 3818,
@@ -1760,7 +1760,7 @@
       "filename": "src/app/sign-in/action.ts",
       "exportedName": "canSendSmsAction"
     },
-    "40fbcdfef097c0ba89d4c6d35323a9d2c65b1318cb": {
+    "40818b60baae2821195a3f87c064d9fa97feb00e81": {
       "workers": {
         "app/sign-in/page": {
           "moduleId": 3818,
@@ -1770,17 +1770,7 @@
       "filename": "src/app/sign-in/action.ts",
       "exportedName": "sendPhoneAction"
     },
-    "6079c488ee7b6fb84f9b2f87e23ba02301c1f769d4": {
-      "workers": {
-        "app/sign-in/page": {
-          "moduleId": 3818,
-          "async": false
-        }
-      },
-      "filename": "src/app/sign-in/action.ts",
-      "exportedName": "loginByPasswordAction"
-    },
-    "60ca3d0632970c8d043a71d080c49c38edbad92d66": {
+    "602aea8bacdfd72bc05bb4abc7db925ba3fa9e7c85": {
       "workers": {
         "app/sign-in/page": {
           "moduleId": 3818,
@@ -1790,7 +1780,17 @@
       "filename": "src/app/sign-in/action.ts",
       "exportedName": "sendCodeAction"
     },
-    "402ffa63b136c95028688414af6b8e0fc7a6b51291": {
+    "6051733216e5b00912a5f75bd8a638e0a6e5e1343d": {
+      "workers": {
+        "app/sign-in/page": {
+          "moduleId": 3818,
+          "async": false
+        }
+      },
+      "filename": "src/app/sign-in/action.ts",
+      "exportedName": "loginByPasswordAction"
+    },
+    "405bec801a0d65fb89a4f763d13b5fd9ea515fcf4c": {
       "workers": {
         "app/sign-in/page": {
           "moduleId": 3818,
@@ -1802,5 +1802,5 @@
     }
   },
   "edge": {},
-  "encryptionKey": "IBPtrKp1pBxQlGWHYUqnII6CwJuzSYtVyVa5jy9gv+c="
+  "encryptionKey": "VNDeafjNqVXAsoRu1zPGHw5JkcpUUFPD2XM4RQlVs18="
 }
