@@ -5,9 +5,11 @@
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/YndeHdPnPKbM1Y8eAyURt/_buildManifest.js",
-    "static/YndeHdPnPKbM1Y8eAyURt/_ssgManifest.js",
-    "static/YndeHdPnPKbM1Y8eAyURt/_clientMiddlewareManifest.js"
+    "static/5trkqW-glgob4bHskarOn/_buildManifest.js",
+    "static/5trkqW-glgob4bHskarOn/_ssgManifest.js",
+    "static/5trkqW-glgob4bHskarOn/_clientMiddlewareManifest.js"
   ],
-  "rootMainFiles": []
+  "rootMainFiles": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {}
 }

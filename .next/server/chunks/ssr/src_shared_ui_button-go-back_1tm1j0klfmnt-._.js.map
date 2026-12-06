@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/shared/ui/button-go-back/ButtonGoBack.tsx"],"sourcesContent":["\"use client\";\nimport { useRouter } from \"next/navigation\";\nimport { ArrowRightSvg } from \"@/shared/svg/ArrowRightSvg\";\nimport styles from \"./ButtonGoBack.module.css\";\n\ntype Props = {\n  height: number;\n  width: number;\n};\n\nexport const ButtonGoBack = (props: Props) => {\n  const router = useRouter();\n  return (\n    <button type=\"button\" onClick={router.back} className={styles.buttonBack}>\n      <ArrowRightSvg title=\"Назад\" size={{ height: props.height, width: props.width }} />\n    </button>\n  );\n};\n"],"names":["ButtonGoBack","props","router","type","onClick","back","className","buttonBack","title","size","height","width"],"mappings":"iBACA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,6BAO4B,AAACC,IAC3B,IAAMC,EAAS,CAAA,EAAA,EAAA,SAAS,IACxB,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,SAAA,CAAOC,KAAK,SAASC,QAASF,EAAOG,IAAI,CAAEC,UAAW,EAAA,OAAM,CAACC,UAAU,UACtE,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAa,CAAA,CAACC,MAAM,QAAQC,KAAM,CAAEC,OAAQT,EAAMS,MAAM,CAAEC,MAAOV,EAAMU,KAAK,AAAC,KAGpF"}},
+    {"offset": {"line": 0, "column": 312}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 319}, "map": {"version":3,"sources":["turbopack:///[project]/src/shared/ui/button-go-back/ButtonGoBack.module.css [app-ssr] (css module)"],"sourcesContent":["__turbopack_context__.v({\n  \"buttonBack\": \"GoUWca_buttonBack\",\n});\n"],"names":[],"mappings":"IAAA,EAAA,CAAA,CAAA,CACA,WAAA,mBACA"}},
+    {"offset": {"line": 0, "column": 361}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

@@ -1,7 +1,7 @@
 {
   "pages": {},
   "app": {
-    "[project]/code/projects/front/shop-web/src/app/services/return/page": [
+    "[project]/src/app/services/return/page": [
       "static/media/Roboto_Black-s.p.3t21yi8qijwxz.ttf",
       "static/media/Roboto_Bold-s.p.1eccbop9l-d8t.ttf",
       "static/media/Roboto_Light-s.p.1_0t-x-14ndnb.ttf",

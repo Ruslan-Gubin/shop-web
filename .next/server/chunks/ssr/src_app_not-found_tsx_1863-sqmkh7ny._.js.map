@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/app/not-found.tsx"],"sourcesContent":["import Link from \"next/link\";\n\nexport default function NotFound() {\n  return (\n    <div>\n      <h2 style={{ paddingBottom: \"var(--padding-content-block)\" }}>\n        По Вашему запросу ничего не найдено\n      </h2>\n      <Link\n        style={{\n          position: \"relative\",\n          top: \"14px\",\n          width: \"200px\",\n          paddingInline: \"16px\",\n          paddingBlock: \"12px\",\n          backgroundColor: \"#A73AFD\",\n          borderRadius: \"12px\",\n          color: \"white\",\n        }}\n        href=\"/\"\n      >\n        На главную\n      </Link>\n    </div>\n  );\n}\n"],"names":["NotFound","style","paddingBottom","position","top","width","paddingInline","paddingBlock","backgroundColor","borderRadius","color","href"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,WACC,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGC,MAAO,CAAEC,cAAe,8BAA+B,WAAG,wCAG9D,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CACHD,MAAO,CACLE,SAAU,WACVC,IAAK,OACLC,MAAO,QACPC,cAAe,OACfC,aAAc,OACdC,gBAAiB,UACjBC,aAAc,OACdC,MAAO,OACT,EACAC,KAAK,aACN,iBAKP"}},
+    {"offset": {"line": 0, "column": 461}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 468}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 495}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
