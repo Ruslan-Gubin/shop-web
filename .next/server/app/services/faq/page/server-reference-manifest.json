@@ -1,30 +1,6 @@
 {
   "node": {
-    "000c2901d87df4cc8d9b1bb3c076df886cd1b566ea": {
-      "workers": {
-        "app/services/faq/page": {
-          "moduleId": 97039,
-          "async": false,
-          "exportedName": "fetchConnect",
-          "filename": "code/projects/front/shop-web/src/app/action.ts"
-        }
-      },
-      "exportedName": "fetchConnect",
-      "filename": "code/projects/front/shop-web/src/app/action.ts"
-    },
-    "009ccc182b25a3716a64d7402eef194d2628f326b0": {
-      "workers": {
-        "app/services/faq/page": {
-          "moduleId": 97039,
-          "async": false,
-          "exportedName": "logoutAction",
-          "filename": "code/projects/front/shop-web/src/app/action.ts"
-        }
-      },
-      "exportedName": "logoutAction",
-      "filename": "code/projects/front/shop-web/src/app/action.ts"
-    },
-    "009e5fb001008d1527a134af6845ca9232a1e603c7": {
+    "005955a8f1ae9755bc77da8edafa752a1230ceab96": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -36,7 +12,31 @@
       "exportedName": "fetchCategories",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "00d036b4ff1487eee050c749f47f9a975190bc6fbc": {
+    "009ddeb90b45696a1ef65a274b89492bcb29304098": {
+      "workers": {
+        "app/services/faq/page": {
+          "moduleId": 97039,
+          "async": false,
+          "exportedName": "logoutAction",
+          "filename": "code/projects/front/shop-web/src/app/action.ts"
+        }
+      },
+      "exportedName": "logoutAction",
+      "filename": "code/projects/front/shop-web/src/app/action.ts"
+    },
+    "00be519281f1e9f9d512c710470527c23ace8e687b": {
+      "workers": {
+        "app/services/faq/page": {
+          "moduleId": 97039,
+          "async": false,
+          "exportedName": "fetchConnect",
+          "filename": "code/projects/front/shop-web/src/app/action.ts"
+        }
+      },
+      "exportedName": "fetchConnect",
+      "filename": "code/projects/front/shop-web/src/app/action.ts"
+    },
+    "00ce289c49c03dd2e580ea82eb9b0f368bdfb38b81": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -48,19 +48,7 @@
       "exportedName": "fetchPopularSearchAction",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "4067954c45415dbcb089f57b5c2693984aa8de3e94": {
-      "workers": {
-        "app/services/faq/page": {
-          "moduleId": 97039,
-          "async": false,
-          "exportedName": "fetchProductStocks",
-          "filename": "code/projects/front/shop-web/src/app/action.ts"
-        }
-      },
-      "exportedName": "fetchProductStocks",
-      "filename": "code/projects/front/shop-web/src/app/action.ts"
-    },
-    "40924167913e839215530ff0df3472036f5fbe9437": {
+    "40200ef9dabaee892dee5204df4f0fa6bbab3fe78f": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -72,7 +60,7 @@
       "exportedName": "fetchProductSpecifications",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "40dab4789aa8d8a9682012a717cf4b66207af68fb5": {
+    "407351e1e0347f4f2f35c87e7ee8967926cae40134": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -84,19 +72,7 @@
       "exportedName": "fetchProduct",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "40dd428a8e49e55f47880ca86c170ab93a623892ac": {
-      "workers": {
-        "app/services/faq/page": {
-          "moduleId": 97039,
-          "async": false,
-          "exportedName": "fetchProductPrices",
-          "filename": "code/projects/front/shop-web/src/app/action.ts"
-        }
-      },
-      "exportedName": "fetchProductPrices",
-      "filename": "code/projects/front/shop-web/src/app/action.ts"
-    },
-    "40f469dc86caedc9c20a27724789af7eeb5c64b1ee": {
+    "408dca06e37a2db0c595be7429827bb423c5f08822": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -108,7 +84,31 @@
       "exportedName": "fetchSuggestionsAction",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "605269e37403728166d96701a2bc5216b1b6227368": {
+    "4092668619730cbe5bd5eed27225ca94a8b9772c51": {
+      "workers": {
+        "app/services/faq/page": {
+          "moduleId": 97039,
+          "async": false,
+          "exportedName": "fetchProductStocks",
+          "filename": "code/projects/front/shop-web/src/app/action.ts"
+        }
+      },
+      "exportedName": "fetchProductStocks",
+      "filename": "code/projects/front/shop-web/src/app/action.ts"
+    },
+    "40d99ebfa48115cc77156dd063bb20a69a249235d9": {
+      "workers": {
+        "app/services/faq/page": {
+          "moduleId": 97039,
+          "async": false,
+          "exportedName": "fetchProductPrices",
+          "filename": "code/projects/front/shop-web/src/app/action.ts"
+        }
+      },
+      "exportedName": "fetchProductPrices",
+      "filename": "code/projects/front/shop-web/src/app/action.ts"
+    },
+    "601129244d340dbb899baec1d4fb9074d46d05650d": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -120,7 +120,7 @@
       "exportedName": "fetchProductsMainPage",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "70e12dbd6e1899ed186b136f9e5fd39447f3b20d13": {
+    "70d561df27676d44bd15762986719f9c5b8a6508e9": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -132,7 +132,7 @@
       "exportedName": "fetchProductQuestions",
       "filename": "code/projects/front/shop-web/src/app/action.ts"
     },
-    "40bf6bbcd99e862968dceb259a2e1b030f13bf265d": {
+    "40f9a6c5ded21021b8e27b88803eab58371d24a213": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
@@ -144,7 +144,7 @@
       "exportedName": "baseFetch",
       "filename": "code/projects/front/shop-web/src/shared/fetch-api/baseApi.ts"
     },
-    "405e8eacbb9174e10ca9cc200c47afeb70632a20d8": {
+    "4068316104464aba7a2c21ed7f3a75fc680f3d3af9": {
       "workers": {
         "app/services/faq/page": {
           "moduleId": 97039,
