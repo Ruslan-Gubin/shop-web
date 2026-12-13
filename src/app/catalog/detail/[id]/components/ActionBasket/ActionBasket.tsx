@@ -12,7 +12,7 @@ type Props = {
 
 export const ActionBasket = (props: Props) => {
   return (
-    <div className={styles.basketContainer} data-fixed-bottom-panel>
+    <div className={styles.basketContainer}>
       {props.inStock ? (
         <>
           <ProductPrice

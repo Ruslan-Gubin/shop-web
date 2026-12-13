@@ -2,3 +2,9 @@
   color: var(--text-color-main);
   font-size: 14px;
 }
+
+@media (max-width: 880px) {
+  .copyrightWithPanel {
+    padding-bottom: var(--basket-panel-height, 94px);
+  }
+}
