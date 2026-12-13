@@ -16,7 +16,7 @@ export const getMetadata = ({
   description = "В Raduga — товары для праздника, дома и сада, игрушки, аксессуары, текстиль, посуда, бытовая химия и хозтовары. Удобный каталог и карточки с подробными характеристиками помогут быстро найти нужное.",
   locale = "ru",
   image = "/assets/logo.png",
-  url = "http://136.234.25.190/",
+  url = "https://raduga-shop.ru/",
   siteName = "Raduga",
   og_description,
   og_title,
