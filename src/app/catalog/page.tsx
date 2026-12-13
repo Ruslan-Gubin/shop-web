@@ -93,8 +93,9 @@ export default async function CategoriesPage(req: CatalogProps) {
 
   const categoryValue = breadcrumbs.length > 2 ? breadcrumbs.at(-2)?.label || "" : "Категории";
 
+  console.log(childrenCategories.length === 0);
   return (
-    <section className={`page-wrapper ${styles.content}`}>
+    <section className={`page-wrapper ${childrenCategories.length === 0 ? styles.content : ""}`}>
       {catalogData?.tokens && <UpdateToken tokens={catalogData.tokens} />}
       <ErrorList
         errorsList={[similarSearchData, recentData, categoryData, filtersData, catalogData]}

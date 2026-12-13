@@ -12,7 +12,7 @@
 
   @media (max-width: 500px) {
     position: fixed;
-    top: 96px;
+    top: var(--header-size-height);
     background-color: white;
     left: 0px;
     max-width: 100dvw;

@@ -68,6 +68,11 @@
     --header-size-height: 96px;
     --padding-header-content: 16px;
   }
+
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
 }
 
 @media (max-width: 624px) {
