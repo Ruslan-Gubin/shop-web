@@ -18,6 +18,20 @@
   top: 50%;
   left: 50%;
   transform: translate(-50% -50%);
+
+  @media (max-width: 500px) {
+    top: 45vh;
+    left: 45vw;
+    transform: translate(-50% -50%);
+  }
+
+  @media (max-width: 400px) {
+    top: 42vh;
+  }
+
+  @media (max-width: 400px) {
+    top: 40vh;
+  }
 }
 
 .loadingSvgContainer {

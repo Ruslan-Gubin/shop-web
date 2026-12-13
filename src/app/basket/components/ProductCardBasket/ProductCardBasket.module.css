@@ -58,7 +58,7 @@
 .productDescriptionContainer {
   display: flex;
   flex-direction: column;
-  row-gap: 8px;
+  row-gap: var(--row-gap-content);
 
   @media (max-width: 400px) {
     width: 100%;

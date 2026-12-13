@@ -1,25 +1,16 @@
 :root {
   --background-body: #e5e5e5;
   --background-content-color: #f5f7fa;
-  --background-side-navigate: #f8f8f8;
   --text-color-main: #242424;
   --text-color-placeholder: #8a8999;
-  --background-pre-block: #f2f2f2;
-  --color-text-code: #545454;
   --border-radius-main: 8px;
   --row-gap-content: 8px;
   --gap-info-block: 20px;
-  --padding-main: 32px;
   --header-size-height: 116px;
   --content-size-width: 1504px;
   --font-size-h1: 58px;
   --font-size-h2: 24px;
   --font-size-h3: 20px;
-  --spectrum-gray-100: #1d1d1d;
-  --media-screen-md: 880px;
-  --media-screen-sm: 500px;
-  --header-mobile-menu-transform: translateX(-100%);
-  --header-mobile-menu-transition: transform 0s linear;
   --color-red: #f32d2d;
   --color-red-light: #ff4b6e;
   --color-red-dark: #cd5c5c;
@@ -48,11 +39,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background-side-navigate: #f8f8f8;
     --background-content-color: #f5f7fa;
     --text-color-main: #171717;
-    --background-pre-block: #f2f2f2;
-    --color-text-code: #545454;
     scrollbar-width: thin;
     scrollbar-gutter: stable;
     scrollbar-color: #cbcbcb transparent;
@@ -75,7 +63,6 @@
   :root {
     --border-radius-main: 6px;
     --padding-content-block: 20px;
-    --padding-main: 20px;
     --padding-main-content: 20px;
     --border-radius-block: 16px;
     --header-size-height: 96px;
@@ -95,7 +82,6 @@
     --padding-content-block: 16px;
     --gap-info-block: 16px;
     --row-gap-content: 6px;
-    --padding-main: 16px;
     --font-size-h1: 36px;
     --font-size-h2: 22px;
     --font-size-h3: 16px;
@@ -105,11 +91,8 @@
 }
 
 .dark {
-  --background-side-navigate: grey;
   --background-content-color: #0a0a0a;
   --text-color-main: #f6f6f6;
-  --background-pre-block: #1a1b26;
-  --color-text-code: var(--text-color-main);
   color-scheme: dark;
 }
 

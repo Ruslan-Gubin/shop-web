@@ -84,8 +84,8 @@ export const Photos = (props: Props) => {
                 key={photo.id}
                 className={
                   index === selectPhoto
-                    ? `${styles.photosItem} ${styles.photosItemActive}`
-                    : styles.photosItem
+                    ? `${styles.photosItem} ${styles.photosItemActive} ${props.photos.length === 1 ? styles.photosItemOnePhotos : ""}`
+                    : `${styles.photosItem} ${props.photos.length === 1 ? styles.photosItemOnePhotos : ""}`
                 }
               >
                 <button type="button" className={styles.photosItemContainerButton}>

@@ -1,4 +1,6 @@
+import type { PhotoModel } from "@/app/action";
 import { createQuestionAction } from "@/app/catalog/detail/[id]/action";
+import { CONFIG_APP } from "@/shared/config/config";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
 import { ErrorList } from "@/views/error-list/ErrorList";
@@ -32,7 +34,16 @@ export default async function QuestionsPage(req: {
 
   const isLoadMoreDisabled = getIsLoadMoreDisabled(String(paginationPage), totalCount, limit);
 
-  const img = product?.photos[0]?.url || EMPTY_IMG_SVG;
+  const getFirsPhoto = (photos: PhotoModel[] | undefined) =>
+    Array.isArray(photos) &&
+    photos.length > 0 &&
+    photos[0]?.url &&
+    typeof photos[0].url === "string" &&
+    photos[0].url.includes("uploads/")
+      ? `${CONFIG_APP.BACKEND_URL}${photos[0].url}`
+      : EMPTY_IMG_SVG;
+
+  const img = getFirsPhoto(product?.photos);
 
   const inStock = stocksData.data
     ? stocksData.data?.available > 0 || !stocksData.data?.accounting

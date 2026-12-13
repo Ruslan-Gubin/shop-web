@@ -186,5 +186,6 @@
 
   @media (max-width: 500px) {
     font-size: 12px;
+    min-height: 28px;
   }
 }
