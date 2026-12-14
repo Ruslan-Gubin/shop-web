@@ -286,12 +286,12 @@ export const BasketOrder = (props: Props) => {
       />
 
       <div className={styles.basketOrder}>
-        <li className={styles.line}>
+        <header className={styles.line}>
           <h3 className={styles.totalText}>Ваш заказ</h3>
           <span className={styles.textInfo}>
             {orderInfo.productCount} {decString}
           </span>
-        </li>
+        </header>
 
         <ul className={styles.infoContainer}>
           <li className={styles.line}>

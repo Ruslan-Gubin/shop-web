@@ -4,6 +4,7 @@
   flex-direction: column;
   background-color: white;
   color: #868695;
+  color: var(--text-color-light);
   position: sticky;
   border-radius: var(--border-radius-block);
   top: calc(var(--header-size-height) + 8px);

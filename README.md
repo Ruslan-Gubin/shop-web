@@ -4,6 +4,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## проверить обновление токенов, сбрасывает в куках
 
+## /Users/i-mobi/code/projects/front/shop-web/src/app/basket/components/ProductCardBasket/ProductCardBasket.tsx
+
+<p className={styles.productDetails}>{"1.8, серый, серебро, серебристый"}</p>
+ надо убрать харкорд и добавить нормальные данные
 --
 
 First, run the development server:

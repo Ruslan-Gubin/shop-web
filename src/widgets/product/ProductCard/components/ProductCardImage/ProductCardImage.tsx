@@ -15,16 +15,18 @@ export const ProductCardImage = (props: Props) => {
       {props.photos.length > 0 ? (
         <ul className={styles.track}>
           {props.photos.map((photo) => (
-            <picture key={photo.id} className={styles.imgItemPicture}>
-              <img
-                key={photo.id}
-                className={styles.imgItem}
-                src={`${props.backendUrl}${photo.url}`}
-                alt="Product"
-                loading="lazy"
-                onError={listenerImgError}
-              />
-            </picture>
+            <li key={photo.id} className={styles.imgItemPicture}>
+              <picture>
+                <img
+                  key={photo.id}
+                  className={styles.imgItem}
+                  src={`${props.backendUrl}${photo.url}`}
+                  alt="Product"
+                  loading="lazy"
+                  onError={listenerImgError}
+                />
+              </picture>
+            </li>
           ))}
         </ul>
       ) : (

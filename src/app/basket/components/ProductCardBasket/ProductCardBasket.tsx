@@ -26,7 +26,7 @@ export const ProductCardBasket = (props: Props) => {
       <figure className={styles.productInfoContainer}>
         {inStock && (
           <div className={styles.checkBoxContainer}>
-            <BasketProductCheckbox id={props.product.id} />
+            <BasketProductCheckbox name={props.product.name || ""} id={props.product.id} />
           </div>
         )}
         <BasketOpenQuickModalWrapper product_id={props.product.id}>
@@ -51,7 +51,9 @@ export const ProductCardBasket = (props: Props) => {
           <BasketOpenQuickModalWrapper product_id={props.product.id}>
             <p className={styles.productName}>{props.product.name}</p>
           </BasketOpenQuickModalWrapper>
-          <p className={styles.productDetails}>{"1.8, серый, серебро, серебристый"}</p>
+          {props.product.description.length > 0 && (
+            <p className={styles.productDetails}>{props.product.description}</p>
+          )}
           <section className={styles.productActionButtons}>
             <BasketProductFavorites id={props.product.id} />
             <BasketProductDelete product_id={props.product.id} />
@@ -64,6 +66,7 @@ export const ProductCardBasket = (props: Props) => {
             accounting={props.product.accounting}
             available={props.product.available}
             id={props.product.id}
+            name={props.product.name || ""}
           />
         ) : (
           <Button size="xs2" variantColor="light-gray" disabled>

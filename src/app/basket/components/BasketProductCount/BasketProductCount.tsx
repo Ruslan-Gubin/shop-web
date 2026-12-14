@@ -10,6 +10,7 @@ type Props = {
   id: number;
   available: number;
   accounting: boolean;
+  name: string;
 };
 
 export const BasketProductCount = (props: Props) => {
@@ -83,6 +84,7 @@ export const BasketProductCount = (props: Props) => {
   return (
     <div className={styles.productActions}>
       <button
+        aria-label={`Уменьшить количество товара «${props.name}»`}
         type="button"
         onClick={() => handleDecrementProduct(props.id)}
         className={styles.productActionButton}
@@ -100,8 +102,10 @@ export const BasketProductCount = (props: Props) => {
         value={quantity}
         onChange={handleInputChange}
         onBlur={(e) => changeCountInputBlur(e.target.value)}
+        aria-label={`Количество товара «${props.name}»`}
       />
       <button
+        aria-label={`Увеличить количество товара «${props.name}»`}
         type="button"
         onClick={() => handleIncrementProduct(props.id)}
         className={styles.productActionButton}

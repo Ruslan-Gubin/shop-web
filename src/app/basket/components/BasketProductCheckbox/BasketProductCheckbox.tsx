@@ -5,6 +5,7 @@ import { basketStore } from "@/stores/basket/store";
 
 type Props = {
   id: number;
+  name: string;
 };
 
 export const BasketProductCheckbox = (props: Props) => {
@@ -13,6 +14,10 @@ export const BasketProductCheckbox = (props: Props) => {
   const handleSelectToggle = (id: number) => basketAdapter.selectToggle(id);
 
   return (
-    <Checkbox checked={selected.includes(props.id)} onChange={() => handleSelectToggle(props.id)} />
+    <Checkbox
+      aria-label={`Выбрать «${props.name}»`}
+      checked={selected.includes(props.id)}
+      onChange={() => handleSelectToggle(props.id)}
+    />
   );
 };
