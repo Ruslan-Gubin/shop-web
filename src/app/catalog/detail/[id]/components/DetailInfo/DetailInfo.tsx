@@ -36,7 +36,7 @@ export const DetailInfo = (props: Props) => {
         {brand_name && (
           <BrandLink href={`/brands/${props.product.brand_name}`} name={props.product.brand_name} />
         )}
-        {props.product.name && <h3 className={styles.title}>{props.product.name}</h3>}
+        {props.product.name && <h1 className={styles.title}>{props.product.name}</h1>}
 
         {(props.questionCount > 0 || props.reviewsData) && (
           <ActivityBar

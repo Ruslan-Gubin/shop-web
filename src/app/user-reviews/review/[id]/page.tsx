@@ -3,7 +3,7 @@ import {
   deleteReviewAction,
   editReviewAction,
 } from "@/app/catalog/detail/[id]/action";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
+import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
@@ -26,7 +26,7 @@ export default async function UserProductReviewPage(req: { params: Promise<{ id:
   const myReview = myReviewData.data;
   const phone = userData.data?.phone || "";
 
-  const img = product?.photos[0]?.url || EMPTY_IMG_SVG;
+  const img = getFirsPhoto(product?.photos);
   const inStock = stocks ? stocks.available > 0 || !stocks.accounting : false;
   const available = stocks?.accounting ? stocks.available : null;
 

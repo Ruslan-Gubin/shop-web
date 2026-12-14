@@ -12,6 +12,8 @@ export const FilterLargeSize = () => {
       type="button"
       onClick={handleChangeSize}
       className={`${styles.button} ${sizeCard === "large" ? styles.buttonActive : ""}`}
+      aria-label="Показать крупные карточки"
+      aria-pressed={sizeCard === "large"}
     >
       <div className={styles.buttonElement}></div>
       <div className={styles.buttonElement}></div>

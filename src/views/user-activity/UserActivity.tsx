@@ -57,38 +57,38 @@ export const UserActivity = (props: Props) => {
   return (
     <section className={styles.root}>
       <ul className={styles.headerSelect}>
-        <button
-          type="button"
-          onClick={() => setSelect("review")}
-          className={
-            select === "review"
-              ? `${styles.selectItem} ${styles.selectItemActive}`
-              : styles.selectItem
-          }
-        >
-          <h3>Оценки</h3>
-          {props.reviewsData && props.reviewsData.totalCount > 0 && (
-            <span className={styles.selectCount}>
-              {props.reviewsData.totalCount}
-            </span>
-          )}
-        </button>
-        <button
-          type="button"
-          onClick={() => setSelect("question")}
-          className={
-            select === "question"
-              ? `${styles.selectItem} ${styles.selectItemActive}`
-              : styles.selectItem
-          }
-        >
-          <h3>Вопросы</h3>
-          {props.questionData && props.questionData.totalCount > 0 && (
-            <span className={styles.selectCount}>
-              {props.questionData.totalCount}
-            </span>
-          )}
-        </button>
+        <li>
+          <button
+            type="button"
+            onClick={() => setSelect("review")}
+            className={
+              select === "review"
+                ? `${styles.selectItem} ${styles.selectItemActive}`
+                : styles.selectItem
+            }
+          >
+            <h3>Оценки</h3>
+            {props.reviewsData && props.reviewsData.totalCount > 0 && (
+              <span className={styles.selectCount}>{props.reviewsData.totalCount}</span>
+            )}
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            onClick={() => setSelect("question")}
+            className={
+              select === "question"
+                ? `${styles.selectItem} ${styles.selectItemActive}`
+                : styles.selectItem
+            }
+          >
+            <h3>Вопросы</h3>
+            {props.questionData && props.questionData.totalCount > 0 && (
+              <span className={styles.selectCount}>{props.questionData.totalCount}</span>
+            )}
+          </button>
+        </li>
       </ul>
 
       {select === "review" &&
@@ -107,9 +107,9 @@ export const UserActivity = (props: Props) => {
           />
         )}
 
-      {select === "review" &&
-        props.reviewsData &&
-        props.reviewsData?.totalCount === 0 && <div>Пока товар не оценили</div>}
+      {select === "review" && props.reviewsData && props.reviewsData?.totalCount === 0 && (
+        <div>Пока товар не оценили</div>
+      )}
 
       {select === "question" &&
         props.questionData &&
@@ -123,31 +123,25 @@ export const UserActivity = (props: Props) => {
           />
         )}
 
-      {select === "question" &&
-        props.questionData &&
-        props.questionData?.totalCount === 0 && (
-          <div>Нет вопросов к товару</div>
-        )}
+      {select === "question" && props.questionData && props.questionData?.totalCount === 0 && (
+        <div>Нет вопросов к товару</div>
+      )}
 
-      {select === "review" &&
-        props.reviewsData &&
-        props.reviewsData.totalCount > 0 && (
-          <Link href={`/reviews/${props.product_id}`}>
-            <Button size="md" variant="solid" variantColor="accent">
-              Смотреть все отзывы
-            </Button>
-          </Link>
-        )}
+      {select === "review" && props.reviewsData && props.reviewsData.totalCount > 0 && (
+        <Link href={`/reviews/${props.product_id}`}>
+          <Button size="md" variant="solid" variantColor="accent">
+            Смотреть все отзывы
+          </Button>
+        </Link>
+      )}
 
-      {select === "question" &&
-        props.questionData &&
-        props.questionData.totalCount > 0 && (
-          <Link href={`/questions/${props.product_id}`}>
-            <Button size="md" variant="solid" variantColor="accent">
-              Смотреть все вопросы
-            </Button>
-          </Link>
-        )}
+      {select === "question" && props.questionData && props.questionData.totalCount > 0 && (
+        <Link href={`/questions/${props.product_id}`}>
+          <Button size="md" variant="solid" variantColor="accent">
+            Смотреть все вопросы
+          </Button>
+        </Link>
+      )}
     </section>
   );
 };

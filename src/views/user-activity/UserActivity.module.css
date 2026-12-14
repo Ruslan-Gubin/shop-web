@@ -13,11 +13,11 @@
 .selectItem {
   display: flex;
   column-gap: 8px;
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
 }
 
 .selectItemActive {
-  color: var(--text-color);
+  color: var(--color-accent);
 }
 
 .selectCount {

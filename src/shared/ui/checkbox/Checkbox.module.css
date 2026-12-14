@@ -5,6 +5,7 @@
   gap: 12px;
   max-width: max-content;
   cursor: pointer;
+  padding: 4px;
 }
 
 .checkbox {

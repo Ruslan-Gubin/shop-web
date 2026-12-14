@@ -16,6 +16,7 @@ type Props = {
   isLoadMoreDisabled: boolean;
   searchParams: UserReviewsSearchParams;
   patch: string;
+  backendUrl: string;
 };
 
 export const UserReviewsList = (props: Props) => {
@@ -59,7 +60,11 @@ export const UserReviewsList = (props: Props) => {
       <ul className={styles.list}>
         {(data.length > 0 ? data : props.products).map((product) => (
           <li key={product.id}>
-            <UserReviewsCard product={product} viewFlag={props.viewFlag} />
+            <UserReviewsCard
+              backendUrl={props.backendUrl}
+              product={product}
+              viewFlag={props.viewFlag}
+            />
           </li>
         ))}
       </ul>

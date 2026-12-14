@@ -20,7 +20,7 @@
 }
 
 .subTitle {
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
   max-width: 580px;
   line-height: 22px;
 }

@@ -39,7 +39,7 @@
 
 .questionDate {
   font-size: 14px;
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
 }
 
 .answerContainer {
@@ -70,5 +70,5 @@
 
 .answerEmpty {
   font-size: 14px;
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
 }

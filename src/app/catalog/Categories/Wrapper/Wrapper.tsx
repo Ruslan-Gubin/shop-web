@@ -19,7 +19,7 @@ export const CatalogWrapper = async (props: Props) => {
     <section className={styles.root}>
       {props.categories.length > 0 && (
         <ul className={styles.categoryList}>
-          <h3 className={styles.categoryTitle}>Категории</h3>
+          <li className={styles.categoryTitle}>Категории</li>
           {props.categories.map((category) => (
             <li key={category.id} className={styles.categoryItem}>
               <Link className={styles.categoryLink} href={`/catalog/?category=${category.id}`}>

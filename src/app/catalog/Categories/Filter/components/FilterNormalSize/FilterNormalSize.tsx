@@ -12,6 +12,8 @@ export const FilterNormalSize = () => {
       type="button"
       onClick={handleChangeSize}
       className={`${styles.button} ${sizeCard === "normal" ? styles.buttonActive : ""}`}
+      aria-label="Показать мелкие карточки"
+      aria-pressed={sizeCard === "normal"}
     >
       <div className={styles.buttonElement}></div>
       <div className={styles.buttonElement}></div>

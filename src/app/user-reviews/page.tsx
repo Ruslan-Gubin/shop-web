@@ -1,3 +1,4 @@
+import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
@@ -63,6 +64,7 @@ export default async function UserReviewsPage(req: {
 
           {products.length > 0 ? (
             <UserReviewsList
+              backendUrl={CONFIG_APP.BACKEND_URL}
               patch="/user-reviews"
               products={products}
               viewFlag={viewFlag}

@@ -2,8 +2,8 @@ import { createQuestionAction } from "@/app/catalog/detail/[id]/action";
 import { QuestionsForm } from "@/app/questions/[product_id]/components/form/QuestionsForm";
 import { QuestionsList } from "@/app/questions/[product_id]/components/list/QuestionsList";
 import { declOfNum } from "@/shared/helpers/declOfNum";
+import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
@@ -33,7 +33,7 @@ export default async function UserProductQuestionsPage(req: {
   const paginationPage = questionsData.data?.paginationPage || 1;
   const phone = userData.data?.phone || "";
 
-  const img = product?.photos[0]?.url || EMPTY_IMG_SVG;
+  const img = getFirsPhoto(product?.photos);
   const inStock = stocks ? stocks.available > 0 || !stocks.accounting : false;
   const available = stocks?.accounting ? stocks.available : null;
 

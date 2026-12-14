@@ -36,7 +36,7 @@
 
 .categoryLabel {
   text-wrap: nowrap;
-  color: #8f8fa3;
+  color: var(--text-color-light);
 }
 
 .categoryItem {
@@ -58,11 +58,7 @@
 }
 
 .rightSide {
-  background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--background-content-color) 100%
-  );
+  background-image: linear-gradient(90deg, transparent 0%, var(--background-content-color) 100%);
   position: absolute;
   top: 0;
   right: 0;

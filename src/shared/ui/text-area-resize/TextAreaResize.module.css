@@ -82,7 +82,7 @@
   text-overflow: ellipsis;
   overflow: hidden;
   max-width: calc(100% - 24px);
-  color: var(--text-color-placeholder);
+  color: var(----text-color-light);
   cursor: text;
 
   @media (max-width: 880px) {

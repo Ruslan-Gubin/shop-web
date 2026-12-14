@@ -3,7 +3,7 @@
   align-items: center;
   column-gap: 8px;
   font-size: 14px;
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
 
   & svg {
     color: var(--text-color-main);

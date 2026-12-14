@@ -1,8 +1,6 @@
-import type { PhotoModel } from "@/app/action";
 import { createQuestionAction } from "@/app/catalog/detail/[id]/action";
-import { CONFIG_APP } from "@/shared/config/config";
+import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
@@ -33,15 +31,6 @@ export default async function QuestionsPage(req: {
   const paginationPage = questionData.data?.paginationPage || 1;
 
   const isLoadMoreDisabled = getIsLoadMoreDisabled(String(paginationPage), totalCount, limit);
-
-  const getFirsPhoto = (photos: PhotoModel[] | undefined) =>
-    Array.isArray(photos) &&
-    photos.length > 0 &&
-    photos[0]?.url &&
-    typeof photos[0].url === "string" &&
-    photos[0].url.includes("uploads/")
-      ? `${CONFIG_APP.BACKEND_URL}${photos[0].url}`
-      : EMPTY_IMG_SVG;
 
   const img = getFirsPhoto(product?.photos);
 

@@ -12,7 +12,7 @@
 }
 
 .subtitle {
-  color: #868695;
+  color: var(--text-color-light);
   font-size: 14px;
   position: relative;
   top: -4px;

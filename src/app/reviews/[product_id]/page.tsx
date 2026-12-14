@@ -3,8 +3,8 @@ import {
   deleteReviewAction,
   editReviewAction,
 } from "@/app/catalog/detail/[id]/action";
+import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
@@ -35,7 +35,7 @@ export default async function ReviewsPage(req: {
 
   const isLoadMoreDisabled = getIsLoadMoreDisabled(String(paginationPage), totalCount, limit);
 
-  const img = product?.photos[0]?.url || EMPTY_IMG_SVG;
+  const img = getFirsPhoto(product?.photos);
 
   const inStock = stocksData.data
     ? stocksData.data?.available > 0 || !stocksData.data?.accounting

@@ -48,7 +48,7 @@
 
 .brand {
   overflow: hidden;
-  color: var(--text-color-placeholder);
+  color: var(----text-color-light);
   font-size: 13px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -65,7 +65,7 @@
 .description {
   display: -webkit-box;
   overflow: hidden;
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
   font-size: 16px;
   line-height: 20px;
   -webkit-box-orient: vertical;

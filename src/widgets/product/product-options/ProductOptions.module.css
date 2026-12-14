@@ -37,7 +37,7 @@
 }
 
 .optionsItemLabel {
-  color: var(--text-color-placeholder);
+  color: var(--text-color-light);
   line-height: 17px;
   text-wrap: balance;
   z-index: 1;
