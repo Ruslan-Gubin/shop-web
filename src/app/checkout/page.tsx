@@ -1,11 +1,9 @@
-"use server";
 import type { Position } from "geojson";
 import { cookies } from "next/headers";
 import { CONFIG_APP } from "@/shared/config/config";
 import { getDefaultCenterMap } from "@/shared/helpers/getDefaultCenterMap";
 import type { AddressItem } from "@/stores/checkout/types";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { ProductSection } from "@/widgets/product/product-section/ProductSection";
 import {
@@ -16,6 +14,8 @@ import {
   fetchReverseAction,
 } from "./action";
 import { CheckoutWrapper } from "./components/CheckoutWrapper/CheckoutWrapper";
+
+export const instant = false;
 
 export default async function CheckoutPage() {
   const cookieStore = await cookies();
@@ -80,7 +80,6 @@ export default async function CheckoutPage() {
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList
         errorsList={[
           basketProductsData,

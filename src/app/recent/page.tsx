@@ -4,10 +4,11 @@ import { declOfNum } from "@/shared/helpers/declOfNum";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { ProductList } from "@/widgets/product/ProductList/ProductList";
 import { fetchRecentData } from "./action";
+
+export const instant = false;
 
 export default async function RecentPage() {
   const cookieStore = await cookies();
@@ -28,7 +29,6 @@ export default async function RecentPage() {
 
   return (
     <section className="page-wrapper">
-      {recommendedData?.tokens && <UpdateToken tokens={recommendedData.tokens} />}
       <ErrorList errorsList={[recentData, recommendedData]} />
 
       {recent.length > 0 ? (

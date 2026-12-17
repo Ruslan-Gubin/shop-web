@@ -6,11 +6,12 @@ import {
 import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
 import { fetchReviewsData } from "./action";
 import { ReviewFormContainer } from "./components/form/ReviewFormContainer";
 import { ReviewsList } from "./components/list/ReviewsList";
+
+export const instant = false;
 
 export default async function ReviewsPage(req: {
   params: Promise<{ product_id: string }>;
@@ -44,7 +45,6 @@ export default async function ReviewsPage(req: {
 
   return (
     <section className="page-wrapper">
-      {reviewsData?.tokens && <UpdateToken tokens={reviewsData.tokens} />}
       <ErrorList
         errorsList={[stocksData, pricesData, productData, canReviewData, myReviewData, reviewsData]}
       />

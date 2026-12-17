@@ -3,7 +3,6 @@ import type { WarehouseModel } from "@/app/checkout/action";
 import { fetchContactsWarehouses } from "@/app/services/contacts/action";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ServicesAddressLink } from "../components/ServicesAddressLink/ServicesAddressLink";
 import { ServicesCard } from "../components/ServicesCard/ServicesCard";
 import { ServicesList } from "../components/ServicesList/ServicesList";
@@ -62,6 +61,8 @@ const steps = [
   },
 ];
 
+export const instant = false;
+
 export default async function AboutPage() {
   const warehousesData = await fetchContactsWarehouses();
   const warehouses: WarehouseModel[] =
@@ -74,7 +75,6 @@ export default async function AboutPage() {
 
   return (
     <section className="page-wrapper">
-      {warehousesData.tokens && <UpdateToken tokens={warehousesData.tokens} />}
       <ErrorList errorsList={[warehousesData]} />
       <ServicesCard>
         <h2>О нас</h2>

@@ -2,11 +2,12 @@ import { createQuestionAction } from "@/app/catalog/detail/[id]/action";
 import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
 import { fetchQuestionsData } from "./action";
 import { QuestionsForm } from "./components/form/QuestionsForm";
 import { QuestionsList } from "./components/list/QuestionsList";
+
+export const instant = false;
 
 export default async function QuestionsPage(req: {
   params: Promise<{ product_id: string }>;
@@ -41,7 +42,6 @@ export default async function QuestionsPage(req: {
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList errorsList={[stocksData, pricesData, productData, questionData]} />
 
       {product && pricesData && stocksData && (

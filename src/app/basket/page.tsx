@@ -1,10 +1,11 @@
 import { cookies } from "next/headers";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { fetchBasketData, revalidateBasketAction } from "./action";
 import { BasketWrapper } from "./components/BasketWrapper";
 import { CONFIG_APP } from "@/shared/config/config";
+
+export const instant = false;
 
 export default async function BasketPage() {
   const cookieStore = await cookies();
@@ -37,7 +38,6 @@ export default async function BasketPage() {
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList
         errorsList={[
           basketProductsData,

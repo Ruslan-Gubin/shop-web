@@ -7,12 +7,13 @@ import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
 import { fetchUserProductQuestionsData } from "../../action";
 import type { UserReviewsSearchParams } from "../../types";
 
 const limit = 30;
+
+export const instant = false;
 
 export default async function UserProductQuestionsPage(req: {
   params: Promise<{ id: string }>;
@@ -41,7 +42,6 @@ export default async function UserProductQuestionsPage(req: {
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList errorsList={[productData, pricesData, stocksData, questionsData, userData]} />
 
       {phone.length === 0 ? (

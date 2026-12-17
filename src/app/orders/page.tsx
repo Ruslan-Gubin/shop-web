@@ -3,7 +3,6 @@ import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { fetchOrdersData } from "./action";
 import { OrdersList } from "./components/OrdersList/OrdersList";
 import { OrdersTabs } from "./components/OrdersTabs/OrdersTabs";
@@ -12,6 +11,8 @@ import { getOrdersViewFlag } from "./helpers/url";
 import type { OrdersSearchParams, OrdersViewFlag } from "./types";
 
 const limit = 30;
+
+export const instant = false;
 
 export default async function OrdersPage(req: { searchParams: Promise<OrdersSearchParams> }) {
   const searchParams = await req.searchParams;
@@ -36,7 +37,6 @@ export default async function OrdersPage(req: { searchParams: Promise<OrdersSear
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
 
       {phone.length === 0 ? (
         <NotContent

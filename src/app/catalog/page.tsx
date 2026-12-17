@@ -6,7 +6,6 @@ import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { BreadCrumbs } from "@/shared/ui/breadcrumbs/BreadCrumbs";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { type CatalogProps, fetchCatalogData, getMetadataCatalog } from "./action";
 import styles from "./CatalogPage.module.css";
@@ -16,6 +15,8 @@ import { CatalogWrapper } from "./Categories/Wrapper/Wrapper";
 
 export const generateMetadata = async (req: CatalogProps): Promise<Metadata> =>
   getMetadataCatalog(req);
+
+export const instant = false;
 
 export default async function CategoriesPage(req: CatalogProps) {
   const searchParams = await req.searchParams;
@@ -93,10 +94,8 @@ export default async function CategoriesPage(req: CatalogProps) {
 
   const categoryValue = breadcrumbs.length > 2 ? breadcrumbs.at(-2)?.label || "" : "Категории";
 
-  console.log(childrenCategories.length === 0);
   return (
     <section className={`page-wrapper ${childrenCategories.length === 0 ? styles.content : ""}`}>
-      {catalogData?.tokens && <UpdateToken tokens={catalogData.tokens} />}
       <ErrorList
         errorsList={[similarSearchData, recentData, categoryData, filtersData, catalogData]}
       />

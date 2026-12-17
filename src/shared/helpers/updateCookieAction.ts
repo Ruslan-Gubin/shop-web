@@ -13,9 +13,11 @@ export const updateTokensInAction = (
     if (tokens.token.length > 0 && tokens.refresh.length > 0) {
       cookieStore.set(CONFIG_APP.ACCESS_TOKEN_COOKIE, tokens.token);
       cookieStore.set(CONFIG_APP.REFRESH_TOKEN_COOKIE, tokens.refresh);
+      cookieStore.set("TOKEN_UPDATE_AT", String(Math.floor(Date.now() / 1000)));
     } else {
       cookieStore.delete(CONFIG_APP.ACCESS_TOKEN_COOKIE);
       cookieStore.delete(CONFIG_APP.REFRESH_TOKEN_COOKIE);
+      cookieStore.delete("TOKEN_UPDATE_AT");
       redirect("/sign-in");
     }
   }

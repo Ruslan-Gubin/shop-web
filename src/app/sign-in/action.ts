@@ -1,6 +1,5 @@
 "use server";
 import { cookies } from "next/headers";
-import { CONFIG_APP } from "@/shared/config/config";
 import { fetchService } from "@/shared/fetch-api";
 import { updateTokensInAction } from "@/shared/helpers/updateCookieAction";
 
@@ -42,8 +41,10 @@ export const sendCodeAction = async (phone: string, code: string) => {
         response.data.refresh &&
         response.data.token
       ) {
-        cookieStore.set(CONFIG_APP.ACCESS_TOKEN_COOKIE, response.data.token);
-        cookieStore.set(CONFIG_APP.REFRESH_TOKEN_COOKIE, response.data.refresh);
+        updateTokensInAction(cookieStore, {
+          token: response.data.token,
+          refresh: response.data.refresh,
+        });
       }
       return response;
     });
@@ -64,8 +65,10 @@ export const loginByPasswordAction = async (phone: string, password: string) => 
         response.data.refresh &&
         response.data.token
       ) {
-        cookieStore.set(CONFIG_APP.ACCESS_TOKEN_COOKIE, response.data.token);
-        cookieStore.set(CONFIG_APP.REFRESH_TOKEN_COOKIE, response.data.refresh);
+        updateTokensInAction(cookieStore, {
+          token: response.data.token,
+          refresh: response.data.refresh,
+        });
       }
 
       return response;

@@ -5,12 +5,13 @@ import { getPhoneDisplay } from "@/shared/helpers/getFormattedPhone";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { fetchProfileData } from "./action";
 import { LogoutButton } from "./components/LogoutButton/LogoutButton";
 import { ProfileContent } from "./components/ProfileContent/ProfileContent";
 import styles from "./Profile.module.css";
+
+export const instant = false;
 
 export default async function ProfilePage() {
   const cookieStore = await cookies();
@@ -91,7 +92,6 @@ export default async function ProfilePage() {
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList errorsList={[recentData, recommendedData]} />
 
       {phone.length > 0 ? (

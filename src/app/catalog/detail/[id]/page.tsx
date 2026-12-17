@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { CONFIG_APP } from "@/shared/config/config";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { UserActivity } from "@/views/user-activity/UserActivity";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { ProductSection } from "@/widgets/product/product-section/ProductSection";
@@ -22,6 +21,8 @@ type Props = {
 
 export const generateMetadata = async (req: Props): Promise<Metadata> =>
   getMetadataProductDetail(req);
+
+export const instant = false;
 
 export default async function DetailPage(req: Props) {
   const params = await req.params;
@@ -66,7 +67,13 @@ export default async function DetailPage(req: Props) {
     specificationsData,
     stocks,
     userData,
-  ] = await fetchProductDetail(params.id, recentIds, allRecentIds, favoriteIds, basketIds);
+  ] = await fetchProductDetail(
+    params.id,
+    recentIds,
+    allRecentIds,
+    favoriteIds,
+    basketIds,
+  );
 
   const headersList = await headers();
 
@@ -106,7 +113,6 @@ export default async function DetailPage(req: Props) {
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList
         errorsList={[
           canReviewData,

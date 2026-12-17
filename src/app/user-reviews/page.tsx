@@ -4,7 +4,6 @@ import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { fetchUserReviewsData } from "./action";
 import { UserReviewsList } from "./components/UserReviewsList/UserReviewsList";
 import { UserReviewsTabs } from "./components/UserReviewsTabs/UserReviewsTabs";
@@ -13,6 +12,8 @@ import { getUserReviewsViewFlag } from "./helpers/url";
 import type { UserReviewsSearchParams } from "./types";
 
 const limit = 30;
+
+export const instant = false;
 
 export default async function UserReviewsPage(req: {
   searchParams: Promise<UserReviewsSearchParams>;
@@ -42,7 +43,6 @@ export default async function UserReviewsPage(req: {
 
   return (
     <section className="page-wrapper">
-      {productsOriginData?.tokens && <UpdateToken tokens={productsOriginData.tokens} />}
 
       {phone.length === 0 ? (
         <NotContent

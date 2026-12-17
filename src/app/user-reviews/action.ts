@@ -40,7 +40,6 @@ export const fetchUserReviewsData = async (
       ? await fetchService.get<ProductModel[]>({
           url: "product/by-ids",
           params: { ids },
-          updateToken: userData.tokens,
         })
       : null;
 

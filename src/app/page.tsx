@@ -1,9 +1,10 @@
 import { CONFIG_APP } from "@/shared/config/config";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { fetchProductsMainPage } from "./action";
 import { CatalogProducts } from "./catalog/Categories/Products/Products";
+
+export const instant = false;
 
 export default async function HomePage(req: {
   searchParams: Promise<{ page: string; name?: string }>;
@@ -20,7 +21,6 @@ export default async function HomePage(req: {
 
   return (
     <section className="page-wrapper">
-      {productsData?.tokens && <UpdateToken tokens={productsData.tokens} />}
       <ErrorList errorsList={[productsData]} />
       <CatalogProducts
         backendUrl={CONFIG_APP.BACKEND_URL}

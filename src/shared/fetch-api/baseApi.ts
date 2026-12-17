@@ -2,7 +2,6 @@
 import { cookies } from "next/headers";
 import { CONFIG_APP } from "../config/config";
 import { fetchConfig, fetchUrl } from "./fetch-config";
-import { fetchRefreshToken } from "./utils";
 
 interface BaseFetchArgs {
   params?: Record<string, string>;
@@ -12,24 +11,20 @@ interface BaseFetchArgs {
   isBlob?: boolean;
   tags?: string[];
   revalidate?: false | 0 | number;
-  updateToken?: { token: string; refresh: string } | null;
   skipAuth?: boolean;
 }
 
 export const baseFetch = async (args: BaseFetchArgs) => {
-  const { method, url, params, payload, isBlob, tags, revalidate, updateToken } = args;
+  const { method, url, params, payload, isBlob, tags, revalidate } = args;
 
   const isLogout = url === "auth/logout";
 
   const cookieStore = await cookies();
 
-  const token = updateToken?.token || cookieStore.get(CONFIG_APP.ACCESS_TOKEN_COOKIE)?.value || "";
-  const refresh =
-    updateToken?.refresh || cookieStore.get(CONFIG_APP.REFRESH_TOKEN_COOKIE)?.value || "";
+  const token = cookieStore.get(CONFIG_APP.ACCESS_TOKEN_COOKIE)?.value || "";
+  const refresh = cookieStore.get(CONFIG_APP.REFRESH_TOKEN_COOKIE)?.value || "";
 
-  const signal = new AbortController();
   const _config = fetchConfig(method, isLogout ? refresh : args.skipAuth ? "" : token, payload);
-  _config.signal = signal.signal;
   const _url = fetchUrl(url, params);
 
   if (tags && tags?.length > 0) {
@@ -40,25 +35,7 @@ export const baseFetch = async (args: BaseFetchArgs) => {
     }
   }
 
-  let response = await fetch(_url, _config);
-  let tokens = updateToken || null;
-
-  if (response.status === 401 && !updateToken) {
-    await fetchRefreshToken(refresh)
-      .then(async (newTokens) => {
-        if (newTokens) {
-          _config.headers.Authorization = `Bearer ${newTokens.token}`;
-          response = await fetch(_url, _config);
-          tokens = newTokens;
-        } else {
-          throw "403";
-        }
-      })
-      .catch(() => {
-        signal.abort();
-        tokens = { token: "", refresh: "" };
-      });
-  }
+  const response = await fetch(_url, _config);
 
   if (!response.ok) {
     let message = "";
@@ -78,7 +55,7 @@ export const baseFetch = async (args: BaseFetchArgs) => {
       status: "error",
       message,
       errors,
-      tokens,
+      tokens: null,
     };
   }
 
@@ -87,6 +64,6 @@ export const baseFetch = async (args: BaseFetchArgs) => {
   } else {
     const json = await response.json();
 
-    return { ...json, tokens };
+    return { ...json, tokens: null };
   }
 };

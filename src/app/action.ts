@@ -231,6 +231,7 @@ export const logoutAction = async () => {
       if (response.status === "success") {
         cookieStore.delete(CONFIG_APP.ACCESS_TOKEN_COOKIE);
         cookieStore.delete(CONFIG_APP.REFRESH_TOKEN_COOKIE);
+        cookieStore.delete("TOKEN_UPDATE_AT");
       }
       return response;
     });

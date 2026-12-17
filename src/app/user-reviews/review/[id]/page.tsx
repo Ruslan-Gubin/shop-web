@@ -9,10 +9,11 @@ import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { RatingInfo } from "@/views/rating/rating-info/RatingInfo";
 import { ReviewForm } from "@/views/review/form/ReviewForm";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
 import { fetchUserProductReviewData } from "../../action";
 import styles from "./Page.module.css";
+
+export const instant = false;
 
 export default async function UserProductReviewPage(req: { params: Promise<{ id: string }> }) {
   const { id } = await req.params;
@@ -32,7 +33,6 @@ export default async function UserProductReviewPage(req: { params: Promise<{ id:
 
   return (
     <section className="page-wrapper">
-      {userData?.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList errorsList={[productData, pricesData, stocksData, myReviewData, userData]} />
 
       {phone.length === 0 ? (

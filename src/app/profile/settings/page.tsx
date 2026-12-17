@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { CONFIG_APP } from "@/shared/config/config";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { fetchUserSettings } from "../action";
 import {
   changeUserDataAction,
@@ -23,13 +22,14 @@ export const metadata: Metadata = {
   },
 };
 
+export const instant = false;
+
 export default async function ProfileSettingsPage() {
   const userData = await fetchUserSettings();
   const user = userData.data;
 
   return (
     <section className="page-wrapper">
-      {userData.tokens && <UpdateToken tokens={userData.tokens} />}
       <ErrorList errorsList={[userData]} />
 
       {user ? (

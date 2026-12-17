@@ -7,9 +7,10 @@ import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { fetchBrandData } from "./action";
+
+export const instant = false;
 
 export default async function BrandsPage(req: {
   searchParams: Promise<{ page: string }>;
@@ -61,7 +62,6 @@ export default async function BrandsPage(req: {
 
   return (
     <section className="page-wrapper">
-      {recommendedData?.tokens && <UpdateToken tokens={recommendedData.tokens} />}
       {brand_name.length > 0 && (
         <PageHeader title={brand_name} subtitle={`${totalCount} ${decString}`} />
       )}

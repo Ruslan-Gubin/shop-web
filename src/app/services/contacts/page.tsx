@@ -4,7 +4,6 @@ import { CONFIG_APP } from "@/shared/config/config";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import type { AddressItem } from "@/stores/checkout/types";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { fetchContactsWarehouses } from "./action";
 import { ContactsMap } from "./ContactsMap";
 import styles from "./Page.module.css";
@@ -14,6 +13,8 @@ export const metadata: Metadata = {
   description:
     "Адрес, телефон и режим работы магазина «Радуга» в Донецке. Как до нас добраться и где нас найти.",
 };
+
+export const instant = false;
 
 export default async function ContactsPage() {
   const warehousesData = await fetchContactsWarehouses();
@@ -54,7 +55,6 @@ export default async function ContactsPage() {
 
   return (
     <section className="page-wrapper">
-      {warehousesData.tokens && <UpdateToken tokens={warehousesData.tokens} />}
       <ErrorList errorsList={[warehousesData]} />
       <PageHeader title="Контакты" />
 

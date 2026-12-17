@@ -56,7 +56,6 @@ export const fetchOrderDetailData = async (id: number) => {
   const productsOriginData = await fetchService.get<ProductModel[]>({
     url: "product/by-ids",
     params: { ids },
-    updateToken: userData.tokens,
   });
 
   return { orderData, productsData, userData, productsOriginData };

@@ -2,7 +2,6 @@ import { CONFIG_APP } from "@/shared/config/config";
 import { ButtonBack } from "@/shared/ui/button-back/ButtonBack";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { UpdateToken } from "@/views/UpdateToken/UpdateToken";
 import { fetchOrderDetailData } from "../action";
 import { DeliveryInfo } from "./components/DeliveryInfo/DeliveryInfo";
 import { OrderHeader } from "./components/OrderHeader/OrderHeader";
@@ -14,6 +13,8 @@ import styles from "./Page.module.css";
 type Props = {
   id: string;
 };
+
+export const instant = false;
 
 export default async function OrderDetailPage(req: { params: Promise<Props> }) {
   const params = await req.params;
@@ -36,7 +37,6 @@ export default async function OrderDetailPage(req: { params: Promise<Props> }) {
 
   return (
     <section className="page-wrapper">
-      {productsOriginData?.tokens && <UpdateToken tokens={productsOriginData.tokens} />}
 
       <ButtonBack label={order?.order_number ? `Заказ № ${order.order_number}` : "Заказ"} />
       <ErrorList errorsList={[orderData, productsData, userData, productsOriginData]} />
