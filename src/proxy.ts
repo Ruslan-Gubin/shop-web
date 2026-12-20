@@ -65,7 +65,7 @@ const RefreshResponseSchema = z.object({
   }),
 });
 
-const refreshTokensRequest = (refresh: string) => {
+const refreshTokensRequest = async (refresh: string) => {
   const url = new URL(`${CONFIG_APP.BACKEND_URL}auth/refresh-token`);
 
   return fetch(url, {
@@ -129,20 +129,38 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  try {
-    const tokens = await refreshTokensRequest(refresh);
-    const response = NextResponse.next();
-
-    writeTokens(request, response, tokens);
-
-    return response;
-  } catch {
-    const response = isProtected ? redirectToSignIn(request) : NextResponse.next();
-    clearTokens(request, response);
-    return response;
-  }
+  return refreshTokensRequest(refresh)
+    .then((tokens) => {
+      if (
+        tokens &&
+        typeof tokens.token === "string" &&
+        tokens.token.length > 0 &&
+        typeof tokens.refresh === "string" &&
+        tokens.refresh.length > 0
+      ) {
+        const response = NextResponse.next();
+        writeTokens(request, response, tokens);
+        return response;
+      } else {
+        throw "Не удалось обновить токены";
+      }
+    })
+    .catch(() => {
+      const response = isProtected ? redirectToSignIn(request) : NextResponse.next();
+      clearTokens(request, response);
+      return response;
+    });
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|assets|sign-in|api/auth).*)"],
+  matcher: [
+    {
+      source:
+        "/((?!_next|favicon|assets|fonts|manifest\\.json|robots\\.txt|sitemap\\.xml|\\.well-known|sign-in|api/auth).*)",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "next-router-segment-prefetch" },
+      ],
+    },
+  ],
 };
