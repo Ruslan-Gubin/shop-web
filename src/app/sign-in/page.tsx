@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { canSendSmsAction, loginByPasswordAction, sendCodeAction, sendPhoneAction } from "./action";
 import styles from "./Login.module.css";
 import { SigninForm } from "./signin-form/SigninForm";
+
+export const metadata: Metadata = {
+  title: "Вход в аккаунт — Raduga",
+  description: "Вход в личный кабинет интернет‑магазина Raduga по номеру телефона.",
+  alternates: {
+    canonical: "/sign-in",
+  },
+};
 
 export const instant = false;
 

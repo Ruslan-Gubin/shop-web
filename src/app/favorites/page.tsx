@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
@@ -8,6 +9,14 @@ import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { ProductList } from "@/widgets/product/ProductList/ProductList";
 import { ProductSection } from "@/widgets/product/product-section/ProductSection";
 import { fetchFavoritesData } from "./action";
+
+export const metadata: Metadata = {
+  title: "Избранное — Raduga",
+  description: "Сохранённые товары и списки желаний в интернет‑магазине Raduga.",
+  alternates: {
+    canonical: "/favorites",
+  },
+};
 
 export const instant = false;
 

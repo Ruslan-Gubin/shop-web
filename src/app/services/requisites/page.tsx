@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Реквизиты магазина «Радуга»",
   description:
     "Реквизиты интернет-магазина «Радуга»: ИП, ИНН, ОГРНИП, банковские реквизиты для безналичных платежей и контактные данные.",
+  alternates: {
+    canonical: "/services/requisites",
+  },
 };
 
 export const instant = false;

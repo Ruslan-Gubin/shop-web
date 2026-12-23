@@ -16,9 +16,8 @@ import { SettingsForm } from "./components/SettingsForm/SettingsForm";
 export const metadata: Metadata = {
   title: "Настройки пользователя",
   description: "Управление личными данными, аватаром и паролем в личном кабинете.",
-  robots: {
-    index: false,
-    follow: false,
+  alternates: {
+    canonical: "/profile/settings",
   },
 };
 

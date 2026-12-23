@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CONFIG_APP } from "@/shared/config/config";
 import { ButtonBack } from "@/shared/ui/button-back/ButtonBack";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
@@ -12,6 +13,19 @@ import styles from "./Page.module.css";
 
 type Props = {
   id: string;
+};
+
+export const generateMetadata = async (req: {
+  params: Promise<Props>;
+}): Promise<Metadata> => {
+  const { id } = await req.params;
+  return {
+    title: "Заказ — Raduga",
+    description: "Детали заказа в личном кабинете интернет‑магазина Raduga.",
+    alternates: {
+      canonical: `/orders/${id}`,
+    },
+  };
 };
 
 export const instant = false;

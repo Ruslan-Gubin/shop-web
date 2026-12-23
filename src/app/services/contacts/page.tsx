@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Контакты магазина «Радуга»",
   description:
     "Адрес, телефон и режим работы магазина «Радуга» в Донецке. Как до нас добраться и где нас найти.",
+  alternates: {
+    canonical: "/services/contacts",
+  },
 };
 
 export const instant = false;

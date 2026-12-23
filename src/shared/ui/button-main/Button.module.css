@@ -301,7 +301,7 @@
   &.outline {
     background-color: transparent;
     border: 1px solid indianred;
-    color: indianred;
+    color: #b04545;
 
     &:hover {
       border: 1px solid #b04545;

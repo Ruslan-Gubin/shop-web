@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { createQuestionAction } from "@/app/catalog/detail/[id]/action";
 import { getFirsPhoto } from "@/shared/helpers/getFirsPhoto";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
@@ -6,6 +7,19 @@ import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
 import { fetchQuestionsData } from "./action";
 import { QuestionsForm } from "./components/form/QuestionsForm";
 import { QuestionsList } from "./components/list/QuestionsList";
+
+export const generateMetadata = async (req: {
+  params: Promise<{ product_id: string }>;
+}): Promise<Metadata> => {
+  const { product_id } = await req.params;
+  return {
+    title: "Вопросы о товаре — Raduga",
+    description: "Вопросы и ответы о товаре в интернет‑магазине Raduga.",
+    alternates: {
+      canonical: `/questions/${product_id}`,
+    },
+  };
+};
 
 export const instant = false;
 

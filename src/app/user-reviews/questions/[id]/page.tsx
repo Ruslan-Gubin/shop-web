@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { createQuestionAction } from "@/app/catalog/detail/[id]/action";
 import { QuestionsForm } from "@/app/questions/[product_id]/components/form/QuestionsForm";
 import { QuestionsList } from "@/app/questions/[product_id]/components/list/QuestionsList";
@@ -12,6 +13,19 @@ import { fetchUserProductQuestionsData } from "../../action";
 import type { UserReviewsSearchParams } from "../../types";
 
 const limit = 30;
+
+export const generateMetadata = async (req: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> => {
+  const { id } = await req.params;
+  return {
+    title: "Мои вопросы — Raduga",
+    description: "Вопросы о товаре в личном кабинете интернет‑магазина Raduga.",
+    alternates: {
+      canonical: `/user-reviews/questions/${id}`,
+    },
+  };
+};
 
 export const instant = false;
 

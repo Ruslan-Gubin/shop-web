@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
@@ -12,6 +13,14 @@ import { ProfileContent } from "./components/ProfileContent/ProfileContent";
 import styles from "./Profile.module.css";
 
 export const instant = false;
+
+export const metadata: Metadata = {
+  title: "Личный кабинет — Raduga",
+  description: "Заказы, избранное, лист ожидания и настройки профиля.",
+  alternates: {
+    canonical: "/profile",
+  },
+};
 
 export default async function ProfilePage() {
   const cookieStore = await cookies();

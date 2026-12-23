@@ -16,18 +16,22 @@ type Props = {
 export const ProfileContent = (props: Props) => {
   return (
     <ul className={styles.root}>
-      <h2 className={styles.title}>{props.title}</h2>
+      <li>
+        <h2 className={styles.title}>{props.title}</h2>
+      </li>
       {props.navigateList.map((item) => (
-        <Link className={styles.navigateItem} href={item.href} key={item.label}>
-          <div className={styles.navigateItemLeftSide}>
-            <span className={styles.navigateItemTextLabel}>{item.label}</span>
-            {item.value && <span className={styles.navigateItemText}>{item.value}</span>}
-          </div>
+        <li key={item.label}>
+          <Link className={styles.navigateItem} href={item.href}>
+            <div className={styles.navigateItemLeftSide}>
+              <span className={styles.navigateItemTextLabel}>{item.label}</span>
+              {item.value && <span className={styles.navigateItemText}>{item.value}</span>}
+            </div>
 
-          <div className={styles.navigateItemRightSide}>
-            {item.href.length > 0 && <ArrowRightSvg />}
-          </div>
-        </Link>
+            <div className={styles.navigateItemRightSide}>
+              {item.href.length > 0 && <ArrowRightSvg />}
+            </div>
+          </Link>
+        </li>
       ))}
       {props.profileNotice && (
         <li className={styles.profileNotice}>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
@@ -12,6 +13,14 @@ import { getUserReviewsViewFlag } from "./helpers/url";
 import type { UserReviewsSearchParams } from "./types";
 
 const limit = 30;
+
+export const metadata: Metadata = {
+  title: "Отзывы и вопросы — Raduga",
+  description: "Ваши отзывы и вопросы о товарах интернет‑магазина Raduga.",
+  alternates: {
+    canonical: "/user-reviews",
+  },
+};
 
 export const instant = false;
 

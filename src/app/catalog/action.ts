@@ -25,6 +25,9 @@ export const getMetadataCatalog = async (req: CatalogProps): Promise<Metadata> =
   const updateMetadata: CustomMetadata = {
     title: `Каталог — Купить в интернет магазине Raduga`,
     description: `Список товаров  в интернет‑магазине Raduga. Удобный каталог, фильтры по параметрам и карточки с подробными характеристиками — найдите нужное за пару кликов.`,
+    alternates: {
+      canonical: params.category ? `/catalog?category=${params.category}` : "/catalog",
+    },
   };
 
   if (params.category) {

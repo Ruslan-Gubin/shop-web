@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Position } from "geojson";
 import { cookies } from "next/headers";
 import { CONFIG_APP } from "@/shared/config/config";
@@ -14,6 +15,14 @@ import {
   fetchReverseAction,
 } from "./action";
 import { CheckoutWrapper } from "./components/CheckoutWrapper/CheckoutWrapper";
+
+export const metadata: Metadata = {
+  title: "Оформление заказа — Raduga",
+  description: "Оформление и подтверждение заказа в интернет‑магазине Raduga.",
+  alternates: {
+    canonical: "/checkout",
+  },
+};
 
 export const instant = false;
 

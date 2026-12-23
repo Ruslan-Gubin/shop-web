@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   createReviewAction,
   deleteReviewAction,
@@ -12,6 +13,19 @@ import { ReviewForm } from "@/views/review/form/ReviewForm";
 import { ProductInfo } from "@/widgets/product/product-info/ProductInfo";
 import { fetchUserProductReviewData } from "../../action";
 import styles from "./Page.module.css";
+
+export const generateMetadata = async (req: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> => {
+  const { id } = await req.params;
+  return {
+    title: "Мой отзыв — Raduga",
+    description: "Отзыв о товаре в личном кабинете интернет‑магазина Raduga.",
+    alternates: {
+      canonical: `/user-reviews/review/${id}`,
+    },
+  };
+};
 
 export const instant = false;
 

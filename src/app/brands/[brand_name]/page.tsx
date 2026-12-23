@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CatalogProducts } from "@/app/catalog/Categories/Products/Products";
 import { CONFIG_APP } from "@/shared/config/config";
@@ -9,6 +10,20 @@ import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { fetchBrandData } from "./action";
+
+export const generateMetadata = async (req: {
+  params: Promise<{ brand_name: string }>;
+}): Promise<Metadata> => {
+  const { brand_name } = await req.params;
+  const brandName = getDecodeBrandName(brand_name);
+  return {
+    title: `${brandName} — купить в интернет‑магазине Raduga`,
+    description: `Товары бренда ${brandName} в интернет‑магазине Raduga: каталог, цены и наличие.`,
+    alternates: {
+      canonical: `/brands/${brand_name}`,
+    },
+  };
+};
 
 export const instant = false;
 

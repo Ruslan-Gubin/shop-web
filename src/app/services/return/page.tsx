@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Возврат и обмен товаров — без сложностей",
   description:
     "Если товар не подошёл или пришёл с браком — приходите в магазин с чеком, мы обсудим возврат или обмен индивидуально. Без скрытых условий.",
+  alternates: {
+    canonical: "/services/return",
+  },
 };
 
 const conditions = [

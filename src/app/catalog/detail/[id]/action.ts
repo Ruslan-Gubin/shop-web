@@ -139,6 +139,9 @@ export const getMetadataProductDetail = async (req: {
     title: `Товар №${params.id || ""} — Интернет‑магазин`,
     description:
       "Интернет‑магазин: характеристики, фото, отзывы, вопросы к товару, цена и наличие товаров.",
+    alternates: {
+      canonical: `/catalog/detail/${params.id}`,
+    },
   };
 
   if (params.id) {

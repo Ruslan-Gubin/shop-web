@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Частые вопросы — магазин «Радуга»",
   description:
     "Ответы на частые вопросы о заказе, оплате, возврате, доставке и контактах магазина «Радуга» в Донецке.",
+  alternates: {
+    canonical: "/services/faq",
+  },
 };
 
 const faqs = [

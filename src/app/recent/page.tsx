@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CONFIG_APP } from "@/shared/config/config";
 import { declOfNum } from "@/shared/helpers/declOfNum";
@@ -7,6 +8,14 @@ import { ErrorList } from "@/views/error-list/ErrorList";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { ProductList } from "@/widgets/product/ProductList/ProductList";
 import { fetchRecentData } from "./action";
+
+export const metadata: Metadata = {
+  title: "Вы недавно смотрели — Raduga",
+  description: "История просмотренных товаров в интернет‑магазине Raduga.",
+  alternates: {
+    canonical: "/recent",
+  },
+};
 
 export const instant = false;
 

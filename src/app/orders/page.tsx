@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { declOfNum } from "@/shared/helpers/declOfNum";
 import { getIsLoadMoreDisabled } from "@/shared/helpers/getIsLoadMoreDisabled";
 import { NotContent } from "@/shared/ui/not-content/NotContent";
@@ -11,6 +12,14 @@ import { getOrdersViewFlag } from "./helpers/url";
 import type { OrdersSearchParams, OrdersViewFlag } from "./types";
 
 const limit = 30;
+
+export const metadata: Metadata = {
+  title: "Заказы — Raduga",
+  description: "Ваши заказы, покупки и лист ожидания в интернет‑магазине Raduga.",
+  alternates: {
+    canonical: "/orders",
+  },
+};
 
 export const instant = false;
 

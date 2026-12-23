@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { ErrorList } from "@/views/error-list/ErrorList";
 import { CarouselProducts } from "@/widgets/carousel-products/CarouselProducts";
 import { fetchBasketData, revalidateBasketAction } from "./action";
 import { BasketWrapper } from "./components/BasketWrapper";
 import { CONFIG_APP } from "@/shared/config/config";
+
+export const metadata: Metadata = {
+  title: "Корзина — Raduga",
+  description: "Товары в корзине, количество, стоимость и оформление заказа в интернет‑магазине Raduga.",
+  alternates: {
+    canonical: "/basket",
+  },
+};
 
 export const instant = false;
 

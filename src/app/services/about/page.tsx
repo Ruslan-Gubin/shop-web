@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "О нас — интернет-магазин «Радуга»",
   description:
     "О магазине «Радуга» в Донецке: 25 лет работы, ассортимент товаров для дома, сада, праздника и быта. Контакты и условия покупки.",
+  alternates: {
+    canonical: "/services/about",
+  },
 };
 
 const assortment = [
