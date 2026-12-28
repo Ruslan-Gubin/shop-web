@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -13,7 +12,7 @@ import {
 import { getDecodeBrandName } from "@/shared/helpers/getDecodeBrandName";
 import { getProductDimensions } from "@/shared/helpers/getProductDimensions";
 import { getSpecificationsProductInfo } from "@/shared/helpers/getSpecificationsProductInfo";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
+import { EMPTY_IMG_SVG, listenerImgError } from "@/shared/helpers/listenerImgError";
 import { ArrowRightSvg } from "@/shared/svg/ArrowRightSvg";
 import { CloseSvg } from "@/shared/svg/CloseSvg";
 import { ActivityBar } from "@/shared/ui/activity-bar/ActivityBar";
@@ -126,31 +125,17 @@ export const QuickViewModal = (props: Props) => {
             )}
             {product.photos[selectImage]?.url ? (
               <picture className={styles.imagePicture}>
-                <Image
+                <img
+                  loading="lazy"
+                  onError={listenerImgError}
                   className={styles.image}
                   src={`${props.backendUrl}${product.photos[selectImage].url}`}
-                  alt={`${props.backendUrl}${product.photos[selectImage].url}`}
-                  onError={(e) => {
-                    if (!e.currentTarget.src.startsWith("data:image/svg+xml")) {
-                      e.currentTarget.removeAttribute("srcset");
-                      e.currentTarget.removeAttribute("sizes");
-                      e.currentTarget.src = EMPTY_IMG_SVG;
-                    }
-                  }}
-                  loading="eager"
-                  width={504}
-                  height={672}
+                  alt="Product"
                 />
               </picture>
             ) : (
               <picture className={styles.imagePicture}>
-                <Image
-                  width={504}
-                  height={672}
-                  className={styles.image}
-                  src={EMPTY_IMG_SVG}
-                  alt="Фото не найдено"
-                />
+                <img className={styles.image} src={EMPTY_IMG_SVG} alt="Product" />
               </picture>
             )}
 

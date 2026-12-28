@@ -1,9 +1,8 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { PhotoModel } from "@/app/action";
 import { debounce } from "@/shared/helpers/debounce";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
+import { EMPTY_IMG_SVG, listenerImgError } from "@/shared/helpers/listenerImgError";
 import { ArrowRightSvg } from "@/shared/svg/ArrowRightSvg";
 import styles from "./Photos.module.css";
 
@@ -92,30 +91,21 @@ export const Photos = (props: Props) => {
                 <button type="button" className={styles.photosItemContainerButton}>
                   {photo.url ? (
                     <picture className={styles.photosItemContainer}>
-                      <Image
-                        className={styles.photoSelectImg}
+                      <img
+                        loading="lazy"
+                        onError={listenerImgError}
                         src={`${props.backendUrl}${photo.url}`}
-                        alt={`${props.backendUrl}${photo.url}`}
-                        onError={(e) => {
-                          if (!e.currentTarget.src.startsWith("data:image/svg+xml")) {
-                            e.currentTarget.removeAttribute("srcset");
-                            e.currentTarget.removeAttribute("sizes");
-                            e.currentTarget.src = EMPTY_IMG_SVG;
-                          }
-                        }}
-                        loading="eager"
-                        width={525}
-                        height={700}
+                        alt="Select images"
+                        className={styles.photoSelectImg}
                       />
                     </picture>
                   ) : (
                     <picture className={styles.photosItemContainer}>
-                      <Image
+                      <img
+                        onError={listenerImgError}
                         src={EMPTY_IMG_SVG}
-                        alt="Фото не найдено"
+                        alt="Select images"
                         className={styles.photoSelectImg}
-                        width={525}
-                        height={700}
                       />
                     </picture>
                   )}
@@ -148,31 +138,17 @@ export const Photos = (props: Props) => {
         <div className={styles.selectPhotoContainer}>
           {props.photos[selectPhoto]?.url ? (
             <picture>
-              <Image
-                className={styles.photoSelectImg}
+              <img
+                className={styles.selectPhoto}
                 src={`${props.backendUrl}${props.photos[selectPhoto].url}`}
-                alt={`${props.backendUrl}${props.photos[selectPhoto].url}`}
-                onError={(e) => {
-                  if (!e.currentTarget.src.startsWith("data:image/svg+xml")) {
-                    e.currentTarget.removeAttribute("srcset");
-                    e.currentTarget.removeAttribute("sizes");
-                    e.currentTarget.src = EMPTY_IMG_SVG;
-                  }
-                }}
-                loading="eager"
-                width={525}
-                height={700}
+                alt="Product images"
+                loading="lazy"
+                onError={listenerImgError}
               />
             </picture>
           ) : (
             <picture>
-              <Image
-                width={525}
-                height={700}
-                src={EMPTY_IMG_SVG}
-                className={styles.selectPhoto}
-                alt="Фото не найдено"
-              />
+              <img src={EMPTY_IMG_SVG} className={styles.selectPhoto} alt="Product images" />
             </picture>
           )}
         </div>

@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ProductModel } from "@/app/action";
-import { EMPTY_IMG_SVG } from "@/shared/helpers/listenerImgError";
+import { EMPTY_IMG_SVG, listenerImgError } from "@/shared/helpers/listenerImgError";
 import { getUserReviewsProductPath } from "../../helpers/url";
 import type { UserReviewsViewFlag } from "../../types";
 import styles from "./UserReviewsCard.module.css";
@@ -24,20 +23,12 @@ export const UserReviewsCard = (props: Props) => {
   return (
     <Link href={href} className={styles.root} aria-label={props.product.name || "Товар"}>
       <picture className={styles.imageContainer}>
-        <Image
-          className={styles.image}
+        <img
           src={image}
-          alt={image}
-          onError={(e) => {
-            if (!e.currentTarget.src.startsWith("data:image/svg+xml")) {
-              e.currentTarget.removeAttribute("srcset");
-              e.currentTarget.removeAttribute("sizes");
-              e.currentTarget.src = EMPTY_IMG_SVG;
-            }
-          }}
-          loading="eager"
-          width={72}
-          height={96}
+          alt={props.product.name || "Товар"}
+          className={styles.image}
+          loading="lazy"
+          onError={listenerImgError}
         />
       </picture>
 
