@@ -7,7 +7,7 @@ import {
   fetchProduct,
   type ProductModel,
   type ProductSpecificationModel,
-  UserModel,
+  type UserModel,
 } from "@/app/action";
 import type { CustomMetadata } from "@/app/core/getMetadata";
 import { fetchService } from "@/shared/fetch-api";
