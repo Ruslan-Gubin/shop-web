@@ -1,34 +1,26 @@
-"use client";
 import Link from "next/link";
-import { useState } from "react";
-import type {
-  CreateReviewPayload,
-  EditReviewPayload,
-  QuestionModel,
-  ReviewModel,
+import {
+  type CreateReviewPayload,
+  type EditReviewPayload,
+  fetchProductCanReview,
+  fetchProductIncrementView,
+  fetchProductQuestion,
+  fetchProductReviewMy,
+  fetchProductReviews,
+  fetchUserData,
+  type QuestionModel,
+  type ReviewModel,
 } from "@/app/catalog/detail/[id]/action";
 import type { ResponseData } from "@/shared/types/response";
 import { Button } from "@/shared/ui/button-main/Button";
+import { ErrorList } from "../error-list/ErrorList";
 import { ActivityQuestions } from "./activity/questions/ActivityQuestions";
 import { ActivityReviews } from "./activity/reviews/ActivityReviews";
 import styles from "./UserActivity.module.css";
 
 type Props = {
-  isRegister: boolean;
-  questionData: {
-    questions: QuestionModel[];
-    totalCount: number;
-    paginationPage: number;
-  } | null;
-  reviewsData: {
-    reviews: ReviewModel[];
-    totalCount: number;
-    paginationPage: number;
-  } | null;
-  reviewsOptions: { rating: number; count: number } | null;
-  myReview: ReviewModel | null;
-  canReview: boolean;
-  product_id: string;
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ select_tab: "review" | "question" }>;
   createQuestionAction: (
     question: string,
     product_id: string,
@@ -51,16 +43,44 @@ type Props = {
   deleteReviewAction: (review_id: number) => Promise<ResponseData<null>>;
 };
 
-export const UserActivity = (props: Props) => {
-  const [select, setSelect] = useState<"review" | "question">("review");
+export const UserActivity = async (props: Props) => {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
+  const product_id = params.id;
+
+  const select = searchParams.select_tab === "question" ? "question" : "review";
+
+  const [userData, reviewsData, canReviewData, myReviewData, productData, questionData] =
+    await Promise.all([
+      fetchUserData(),
+      fetchProductReviews(product_id),
+      fetchProductCanReview(product_id),
+      fetchProductReviewMy(product_id),
+      fetchProductIncrementView(product_id),
+      fetchProductQuestion(product_id),
+    ]);
+
+  const canReview = typeof canReviewData.data === "boolean" ? canReviewData.data : false;
+  const myReview = myReviewData.data;
+  const isRegister = userData.data !== null;
+
+  const reviewsOptions =
+    reviewsData.data && reviewsData.data.totalCount > 0
+      ? {
+          rating: productData.data?.rating || 0,
+          count: reviewsData.data.totalCount,
+        }
+      : null;
 
   return (
     <section className={styles.root}>
+      <ErrorList errorsList={[canReviewData, myReviewData]} />
       <ul className={styles.headerSelect}>
         <li>
-          <button
-            type="button"
-            onClick={() => setSelect("review")}
+          <Link
+            href={`/catalog/detail/${product_id}?select_tab=review`}
+            scroll={false}
+            aria-current={select === "review" ? "page" : undefined}
             className={
               select === "review"
                 ? `${styles.selectItem} ${styles.selectItemActive}`
@@ -68,15 +88,16 @@ export const UserActivity = (props: Props) => {
             }
           >
             <h3>Оценки</h3>
-            {props.reviewsData && props.reviewsData.totalCount > 0 && (
-              <span className={styles.selectCount}>{props.reviewsData.totalCount}</span>
+            {reviewsData.data && reviewsData.data.totalCount > 0 && (
+              <span className={styles.selectCount}>{reviewsData.data.totalCount}</span>
             )}
-          </button>
+          </Link>
         </li>
         <li>
-          <button
-            type="button"
-            onClick={() => setSelect("question")}
+          <Link
+            href={`/catalog/detail/${product_id}?select_tab=question`}
+            scroll={false}
+            aria-current={select === "question" ? "page" : undefined}
             className={
               select === "question"
                 ? `${styles.selectItem} ${styles.selectItemActive}`
@@ -84,59 +105,59 @@ export const UserActivity = (props: Props) => {
             }
           >
             <h3>Вопросы</h3>
-            {props.questionData && props.questionData.totalCount > 0 && (
-              <span className={styles.selectCount}>{props.questionData.totalCount}</span>
+            {questionData.data && questionData.data.totalCount > 0 && (
+              <span className={styles.selectCount}>{questionData.data.totalCount}</span>
             )}
-          </button>
+          </Link>
         </li>
       </ul>
 
       {select === "review" &&
-        props.reviewsData &&
-        (props.reviewsData?.totalCount > 0 || props.canReview) && (
+        reviewsData.data &&
+        (reviewsData?.data?.totalCount > 0 || canReview) && (
           <ActivityReviews
             deleteReviewAction={props.deleteReviewAction}
-            myReview={props.myReview}
-            canReview={props.canReview}
-            totalRating={props.reviewsOptions?.rating || 0}
-            reviews={props.reviewsData?.reviews || []}
-            product_id={props.product_id}
-            totalCount={props.reviewsData?.totalCount || 0}
+            myReview={myReview}
+            canReview={canReview}
+            totalRating={reviewsOptions?.rating || 0}
+            reviews={reviewsData?.data?.reviews || []}
+            product_id={product_id}
+            totalCount={reviewsData?.data?.totalCount || 0}
             createReviewAction={props.createReviewAction}
             editReviewAction={props.editReviewAction}
           />
         )}
 
-      {select === "review" && props.reviewsData && props.reviewsData?.totalCount === 0 && (
+      {select === "review" && reviewsData?.data && reviewsData?.data?.totalCount === 0 && (
         <div>Пока товар не оценили</div>
       )}
 
       {select === "question" &&
-        props.questionData &&
-        (props.questionData.totalCount > 0 || props.isRegister) && (
+        questionData.data &&
+        (questionData.data.totalCount > 0 || isRegister) && (
           <ActivityQuestions
-            isRegister={props.isRegister}
-            product_id={props.product_id}
+            isRegister={isRegister}
+            product_id={product_id}
             createQuestionAction={props.createQuestionAction}
-            questions={props.questionData?.questions || []}
-            totalCount={props.questionData?.totalCount || 0}
+            questions={questionData?.data?.questions || []}
+            totalCount={questionData?.data?.totalCount || 0}
           />
         )}
 
-      {select === "question" && props.questionData && props.questionData?.totalCount === 0 && (
+      {select === "question" && questionData.data && questionData?.data?.totalCount === 0 && (
         <div>Нет вопросов к товару</div>
       )}
 
-      {select === "review" && props.reviewsData && props.reviewsData.totalCount > 0 && (
-        <Link href={`/reviews/${props.product_id}`}>
+      {select === "review" && reviewsData.data && reviewsData?.data?.totalCount > 0 && (
+        <Link href={`/reviews/${product_id}`}>
           <Button size="md" variant="solid" variantColor="accent">
             Смотреть все отзывы
           </Button>
         </Link>
       )}
 
-      {select === "question" && props.questionData && props.questionData.totalCount > 0 && (
-        <Link href={`/questions/${props.product_id}`}>
+      {select === "question" && questionData.data && questionData?.data?.totalCount > 0 && (
+        <Link href={`/questions/${product_id}`}>
           <Button size="md" variant="solid" variantColor="accent">
             Смотреть все вопросы
           </Button>

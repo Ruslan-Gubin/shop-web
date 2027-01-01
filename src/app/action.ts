@@ -201,6 +201,7 @@ export const fetchProduct = async (id: string) => {
     .get<ProductModel>({
       url: `product/${id}`,
       tags: [`Products_${id}`],
+      revalidate: 60,
     })
     .then((response) => {
       if (response.tokens) {

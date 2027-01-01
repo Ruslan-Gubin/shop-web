@@ -50,7 +50,7 @@ export const AdditionalInformation = () => {
               variant="outlined"
               autoComplete="off"
               maxLength={50}
-              inputMode="tel"
+              inputMode="text"
               value={recipient_name}
               name="recipient_name"
             />

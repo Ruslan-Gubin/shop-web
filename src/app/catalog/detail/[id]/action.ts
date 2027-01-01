@@ -39,95 +39,206 @@ export type QuestionModel = {
   product: { id: number };
 };
 
-export const fetchProductDetail = async (
-  product_id: string,
-  recentIds: string,
-  allRecentIds: string,
-  favorite_ids: string,
-  cart_ids: string,
-) => {
-  return await fetchService.fetchChain<
-    [
-      boolean,
-      ReviewModel | null,
-      { reviews: ReviewModel[]; totalCount: number; paginationPage: number },
-      { questions: QuestionModel[]; totalCount: number; paginationPage: number },
-      ProductModel[],
-      ProductModel[],
-      ProductModel[],
-      ProductModel[],
-      CategoryModel[],
-      ProductModel,
-      { price: number; minQuantity: number }[],
-      ProductSpecificationModel[],
-      { available: number; accounting: boolean },
-      UserModel,
-    ]
-  >([
+// export const fetchProductDetail = async (
+//   product_id: string,
+//   recentIds: string,
+//   allRecentIds: string,
+//   favorite_ids: string,
+//   cart_ids: string,
+// ) => {
+//   return await fetchService.fetchChain<
+//     [
+//       boolean,
+//       ReviewModel | null,
+//       { reviews: ReviewModel[]; totalCount: number; paginationPage: number },
+//       { questions: QuestionModel[]; totalCount: number; paginationPage: number },
+//       ProductModel[],
+//       ProductModel[],
+//       ProductModel[],
+//       ProductModel[],
+//       CategoryModel[],
+//       ProductModel,
+//       { price: number; minQuantity: number }[],
+//       ProductSpecificationModel[],
+//       { available: number; accounting: boolean },
+//       UserModel,
+//     ]
+//   >([
+//     {
+//       url: `product/can-review/${product_id}`,
+//       tags: [`CanReview_${product_id}`],
+//     },
+//     {
+//       url: `product-review/my/${product_id}`,
+//       tags: [`ReviewMy_${product_id}`],
+//       revalidate: 10,
+//     },
+//     {
+//       url: `product-review/product/${product_id}`,
+//       params: { page: "1", limit: "30" },
+//       tags: [`Reviews_${product_id}`],
+//       revalidate: 10,
+//     },
+//     {
+//       url: `product-question/product/${product_id}`,
+//       params: { page: "1", limit: "30" },
+//       tags: [`Questions_${product_id}`],
+//     },
+//     {
+//       url: "product/recommended",
+//       params: { favorite_ids, cart_ids, viewed_ids: allRecentIds, limit: "30" },
+//       tags: [`Recommended_${favorite_ids}`],
+//     },
+//     {
+//       url: "product/by-ids",
+//       params: { ids: recentIds },
+//       tags: [`Recent_${recentIds}`],
+//     },
+//     {
+//       url: "product/buy-together",
+//       params: { ids: `${product_id}` },
+//       tags: [`ProductBuyTogether_${product_id}`],
+//     },
+//     {
+//       url: `product/similar/${product_id}`,
+//       tags: [`ProductSimilar_${product_id}`],
+//     },
+//     {
+//       url: `product/full-path-categories/${product_id}`,
+//       tags: [`ProductCategories_${product_id}`],
+//     },
+//     {
+//       url: `product/increment-view/${product_id}`,
+//       tags: [`Product_${product_id}`],
+//     },
+//     {
+//       url: `product-price/for-user/${product_id}`,
+//       tags: [`ProductPrices_${product_id}`],
+//     },
+//     {
+//       url: `product-specifications/product/${product_id}`,
+//       tags: [`ProductSpecifications_${product_id}`],
+//     },
+//     {
+//       url: `product-stock/product-available/${product_id}`,
+//       tags: [`ProductStocks_${product_id}`],
+//     },
+//     {
+//       url: "users/me",
+//       tags: ["ProfileData"],
+//     },
+//   ]);
+// };
+
+export const fetchProductQuestion = async (product_id: string) => {
+  return await fetchService.get<{
+    questions: QuestionModel[];
+    totalCount: number;
+    paginationPage: number;
+  }>({
+    url: `product-question/product/${product_id}`,
+    params: { page: "1", limit: "30" },
+    tags: [`Questions_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductReviewMy = async (product_id: string) => {
+  return await fetchService.get<ReviewModel | null>({
+    url: `product-review/my/${product_id}`,
+    tags: [`ReviewMy_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductCanReview = async (product_id: string) => {
+  return await fetchService.get<boolean>({
+    url: `product/can-review/${product_id}`,
+    tags: [`CanReview_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchUserData = async () => {
+  return await fetchService.get<UserModel>({
+    url: "users/me",
+    tags: ["ProfileData"],
+    revalidate: 60,
+  });
+};
+
+export const fetchFullPathCategories = async (product_id: string) => {
+  return await fetchService.get<CategoryModel[]>({
+    url: `product/full-path-categories/${product_id}`,
+    tags: [`ProductCategories_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductReviews = async (product_id: string) => {
+  return await fetchService.get<{
+    reviews: ReviewModel[];
+    totalCount: number;
+    paginationPage: number;
+  }>({
+    url: `product-review/product/${product_id}`,
+    params: { page: "1", limit: "30" },
+    tags: [`Reviews_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductIncrementView = async (product_id: string) => {
+  return await fetchService.get<ProductModel>({
+    url: `product/increment-view/${product_id}`,
+    tags: [`Product_Increment_View_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchQuestionData = async (product_id: string) => {
+  return await fetchService.get<{
+    questions: QuestionModel[];
+    totalCount: number;
+    paginationPage: number;
+  }>({
+    url: `product-question/product/${product_id}`,
+    params: { page: "1", limit: "30" },
+    tags: [`Questions_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductStocks = async (product_id: string) => {
+  return await fetchService.get<{
+    available: number;
+    accounting: boolean;
+  }>({
+    url: `product-stock/product-available/${product_id}`,
+    tags: [`ProductStocks_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductPriceForUser = async (product_id: string) => {
+  return await fetchService.get<
     {
-      url: `product/can-review/${product_id}`,
-      tags: [`CanReview_${product_id}`],
-    },
-    {
-      url: `product-review/my/${product_id}`,
-      tags: [`ReviewMy_${product_id}`],
-      revalidate: 10,
-    },
-    {
-      url: `product-review/product/${product_id}`,
-      params: { page: "1", limit: "30" },
-      tags: [`Reviews_${product_id}`],
-      revalidate: 10,
-    },
-    {
-      url: `product-question/product/${product_id}`,
-      params: { page: "1", limit: "30" },
-      tags: [`Questions_${product_id}`],
-    },
-    {
-      url: "product/recommended",
-      params: { favorite_ids, cart_ids, viewed_ids: allRecentIds, limit: "30" },
-      tags: [`Recommended_${favorite_ids}`],
-    },
-    {
-      url: "product/by-ids",
-      params: { ids: recentIds },
-      tags: [`Recent_${recentIds}`],
-    },
-    {
-      url: "product/buy-together",
-      params: { ids: `${product_id}` },
-      tags: [`ProductBuyTogether_${product_id}`],
-    },
-    {
-      url: `product/similar/${product_id}`,
-      tags: [`ProductSimilar_${product_id}`],
-    },
-    {
-      url: `product/full-path-categories/${product_id}`,
-      tags: [`ProductCategories_${product_id}`],
-    },
-    {
-      url: `product/increment-view/${product_id}`,
-      tags: [`Product_${product_id}`],
-    },
-    {
-      url: `product-price/for-user/${product_id}`,
-      tags: [`ProductPrices_${product_id}`],
-    },
-    {
-      url: `product-specifications/product/${product_id}`,
-      tags: [`ProductSpecifications_${product_id}`],
-    },
-    {
-      url: `product-stock/product-available/${product_id}`,
-      tags: [`ProductStocks_${product_id}`],
-    },
-    {
-      url: "users/me",
-      tags: ["ProfileData"],
-    },
-  ]);
+      price: number;
+      minQuantity: number;
+    }[]
+  >({
+    url: `product-price/for-user/${product_id}`,
+    tags: [`ProductPrices_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductSpecifications = async (product_id: string) => {
+  return await fetchService.get<ProductSpecificationModel[]>({
+    url: `product-specifications/product/${product_id}`,
+    tags: [`ProductSpecifications_${product_id}`],
+    revalidate: 60,
+  });
 };
 
 export const getMetadataProductDetail = async (req: {
