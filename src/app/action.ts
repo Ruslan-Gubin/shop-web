@@ -7,6 +7,7 @@ import { updateTokensInAction } from "@/shared/helpers/updateCookieAction";
 import { createResponseSchema } from "@/shared/types/response";
 import type { SearchModel } from "./catalog/action";
 import type { QuestionModel, ReviewModel } from "./catalog/detail/[id]/action";
+import type { WarehouseModel } from "./checkout/action";
 
 const userSchema = z.object({
   id: z.number().int().positive().min(1),
@@ -60,6 +61,7 @@ export const fetchCategories = async () => {
     .get<CategoryModel[]>({
       url: "category/categories",
       skipAuth: true,
+      revalidate: 60,
     })
     .then(async (response) => {
       return createResponseSchema(z.array(categorySchema))
@@ -234,6 +236,7 @@ export const fetchSuggestionsAction = async (value: string): Promise<SearchModel
     .get<SearchModel[]>({
       url: "search",
       params: { text: value, limit: "7" },
+      revalidate: 60,
     })
     .then((response) => {
       if (response.tokens) {
@@ -251,6 +254,7 @@ export const fetchPopularSearchAction = async (): Promise<SearchModel[] | null> 
       url: "search/popular",
       params: { limit: "7" },
       skipAuth: true,
+      revalidate: 60,
     })
     .then((response) => {
       if (response.tokens) {
@@ -384,3 +388,10 @@ export const fetchSimilarProducts = async (product_id: string) => {
     revalidate: 60,
   });
 };
+
+export const fetchWarehousesPublic = async () =>
+  fetchService.get<WarehouseModel[]>({
+    url: "warehouses/public",
+    tags: ["WarehousesPublic"],
+    revalidate: 300,
+  });

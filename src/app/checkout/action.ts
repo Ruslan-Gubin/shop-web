@@ -90,8 +90,8 @@ export const fetchCheckoutData = async (
       tags: ["Promotions"],
     },
     {
-      url: "warehouses/public",
-      tags: ["Warehouses"],
+      url: "warehouses/public", //fetchWarehousesPublic
+      tags: ["WarehousesPublic"],
     },
     {
       url: "product/by-ids",

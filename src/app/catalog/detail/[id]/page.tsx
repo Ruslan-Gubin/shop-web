@@ -23,7 +23,7 @@ type Props = {
 export const generateMetadata = async (req: Props): Promise<Metadata> =>
   getMetadataProductDetail(req);
 
-export default async function DetailPage(req: Props) {
+export default function DetailPage(req: Props) {
   return (
     <section className="page-wrapper">
       <Suspense fallback={<Skeleton />}>

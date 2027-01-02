@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import type { WarehouseModel } from "@/app/checkout/action";
+import { fetchWarehousesPublic } from "@/app/action";
 import { CONFIG_APP } from "@/shared/config/config";
 import { PageHeader } from "@/shared/ui/page-header/PageHeader";
 import type { AddressItem } from "@/stores/checkout/types";
 import { ErrorList } from "@/views/error-list/ErrorList";
-import { fetchContactsWarehouses } from "./action";
 import { ContactsMap } from "./ContactsMap";
 import styles from "./Page.module.css";
 
@@ -20,8 +19,8 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function ContactsPage() {
-  const warehousesData = await fetchContactsWarehouses();
-  const warehouses: WarehouseModel[] =
+  const warehousesData = await fetchWarehousesPublic();
+  const warehouses =
     warehousesData.status === "success" && warehousesData.data ? warehousesData.data : [];
 
   const phone = "+7 949 386 57 86";

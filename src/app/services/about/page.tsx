@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import type { WarehouseModel } from "@/app/checkout/action";
-import { fetchContactsWarehouses } from "@/app/services/contacts/action";
+import { Suspense } from "react";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
-import { ErrorList } from "@/views/error-list/ErrorList";
-import { ServicesAddressLink } from "../components/ServicesAddressLink/ServicesAddressLink";
 import { ServicesCard } from "../components/ServicesCard/ServicesCard";
+import { ServicesContactAddress } from "../components/ServicesContactAddress/ServicesContactAddress";
 import { ServicesList } from "../components/ServicesList/ServicesList";
 
 export const metadata: Metadata = {
@@ -65,18 +63,8 @@ const steps = [
 ];
 
 export default async function AboutPage() {
-  const warehousesData = await fetchContactsWarehouses();
-  const warehouses: WarehouseModel[] =
-    warehousesData.status === "success" && warehousesData.data ? warehousesData.data : [];
-
-  const defaultWarehouse = warehouses.find((w) => w.address && w.is_active && w.default_warehouse);
-  const firstActiveWarehouse = warehouses.find((w) => w.address && w.is_active);
-  const targetWarehouse = defaultWarehouse ? defaultWarehouse : (firstActiveWarehouse ?? null);
-  const targetAddress = targetWarehouse?.address ?? null;
-
   return (
     <section className="page-wrapper">
-      <ErrorList errorsList={[warehousesData]} />
       <ServicesCard>
         <h2>О нас</h2>
         <p>
@@ -132,14 +120,9 @@ export default async function AboutPage() {
           с выбором.
         </p>
 
-        {targetAddress && (
-          <p>
-            Магазин находится по адресу:{" "}
-            <ServicesAddressLink href="/services/contacts">
-              {`${targetAddress.place || ""}, ${targetAddress.name}`}
-            </ServicesAddressLink>
-          </p>
-        )}
+        <Suspense fallback={<div>Loading...</div>}>
+          <ServicesContactAddress />
+        </Suspense>
       </ServicesCard>
 
       <footer>

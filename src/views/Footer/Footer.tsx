@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Copyright } from "./components/Copyright";
 import styles from "./Footer.module.css";
 
@@ -21,7 +22,9 @@ export const Footer = () => {
           </li>
         ))}
       </ul>
-      <Copyright />
+      <Suspense fallback={null}>
+        <Copyright />
+      </Suspense>
     </footer>
   );
 };
