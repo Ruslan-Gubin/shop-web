@@ -64,8 +64,6 @@ const steps = [
   },
 ];
 
-export const instant = false;
-
 export default async function AboutPage() {
   const warehousesData = await fetchContactsWarehouses();
   const warehouses: WarehouseModel[] =

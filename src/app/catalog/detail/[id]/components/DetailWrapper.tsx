@@ -1,15 +1,14 @@
 import { headers } from "next/headers";
-import { CONFIG_APP } from "@/shared/config/config";
-import { ErrorList } from "@/views/error-list/ErrorList";
 import {
-  fetchFullPathCategories,
-  fetchProductIncrementView,
-  fetchProductPriceForUser,
+  fetchProductPricesForUser,
+  fetchProductQuestions,
   fetchProductReviews,
   fetchProductSpecifications,
   fetchProductStocks,
-  fetchQuestionData,
-} from "../action";
+} from "@/app/action";
+import { CONFIG_APP } from "@/shared/config/config";
+import { ErrorList } from "@/views/error-list/ErrorList";
+import { fetchProductFullPathCategories, fetchProductIncrementView } from "../action";
 import { ActionBasket } from "./ActionBasket/ActionBasket";
 import { AddRecent } from "./AddRecent/AddRecent";
 import { DetailHeader } from "./DetailHeader/DetailHeader";
@@ -34,12 +33,12 @@ export const DetailWrapper = async (props: Props) => {
     pricesData,
     specificationsData,
   ] = await Promise.all([
-    fetchFullPathCategories(id),
-    fetchProductReviews(id),
+    fetchProductFullPathCategories(id),
+    fetchProductReviews(id, "1", "30"),
     fetchProductIncrementView(id),
-    fetchQuestionData(id),
+    fetchProductQuestions(id, "1", "30"),
     fetchProductStocks(id),
-    fetchProductPriceForUser(id),
+    fetchProductPricesForUser(id),
     fetchProductSpecifications(id),
   ]);
 

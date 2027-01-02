@@ -6,7 +6,7 @@ import { fetchService } from "@/shared/fetch-api";
 import { updateTokensInAction } from "@/shared/helpers/updateCookieAction";
 import { createResponseSchema } from "@/shared/types/response";
 import type { SearchModel } from "./catalog/action";
-import type { QuestionModel } from "./catalog/detail/[id]/action";
+import type { QuestionModel, ReviewModel } from "./catalog/detail/[id]/action";
 
 const userSchema = z.object({
   id: z.number().int().positive().min(1),
@@ -195,20 +195,11 @@ export const fetchProductsMainPage = async (limit: number, page?: string) => {
 };
 
 export const fetchProduct = async (id: string) => {
-  const cookieStore = await cookies();
-
-  return await fetchService
-    .get<ProductModel>({
-      url: `product/${id}`,
-      tags: [`Products_${id}`],
-      revalidate: 60,
-    })
-    .then((response) => {
-      if (response.tokens) {
-        updateTokensInAction(cookieStore, response.tokens);
-      }
-      return response;
-    });
+  return await fetchService.get<ProductModel>({
+    url: `product/${id}`,
+    tags: [`Product_${id}`],
+    revalidate: 60,
+  });
 };
 
 export const fetchConnect = async () => {
@@ -271,67 +262,125 @@ export const fetchPopularSearchAction = async (): Promise<SearchModel[] | null> 
     });
 };
 
-export const fetchProductPrices = async (product_id: number) => {
-  return fetchService
-    .get<{ price: number; minQuantity: number }[]>({
-      url: `product-price/for-user/${product_id}`,
-    })
-    .then((response) => {
-      if (response.tokens) {
-        cookies().then((cookieStore) => {
-          updateTokensInAction(cookieStore, response.tokens);
-        });
-      }
-      return response;
-    });
+export const fetchProductPricesForUser = async (product_id: string) => {
+  return await fetchService.get<
+    {
+      price: number;
+      minQuantity: number;
+    }[]
+  >({
+    url: `product-price/for-user/${product_id}`,
+    tags: [`ProductPrices_${product_id}`],
+    revalidate: 60,
+  });
 };
 
-export const fetchProductSpecifications = async (product_id: number) => {
-  return fetchService
-    .get<ProductSpecificationModel[]>({
-      url: `product-specifications/product/${product_id}`,
-    })
-    .then((response) => {
-      if (response.tokens) {
-        cookies().then((cookieStore) => {
-          updateTokensInAction(cookieStore, response.tokens);
-        });
-      }
-      return response;
-    });
+export const fetchProductSpecifications = async (product_id: string) => {
+  return await fetchService.get<ProductSpecificationModel[]>({
+    url: `product-specifications/product/${product_id}`,
+    tags: [`ProductSpecifications_${product_id}`],
+    revalidate: 60,
+  });
 };
 
-export const fetchProductStocks = async (product_id: number) => {
-  return fetchService
-    .get<{ available: number; accounting: boolean }>({
-      url: `product-stock/product-available/${product_id}`,
-    })
-    .then((response) => {
-      if (response.tokens) {
-        cookies().then((cookieStore) => {
-          updateTokensInAction(cookieStore, response.tokens);
-        });
-      }
-      return response;
-    });
+//TODO тут по вопросом время кеширования остатков товара, может будет правильно обновлять по тегу каждый товар который ушел при оформлении заказа
+export const fetchProductStocks = async (product_id: string) => {
+  return await fetchService.get<{
+    available: number;
+    accounting: boolean;
+  }>({
+    url: `product-stock/product-available/${product_id}`,
+    tags: [`ProductStocks_${product_id}`],
+    revalidate: 60,
+  });
 };
 
-export const fetchProductQuestions = async (product_id: number, limit: string, page: string) => {
-  return fetchService
-    .get<{
-      questions: QuestionModel[];
-      totalCount: number;
-      paginationPage: number;
-    }>({
-      url: `product-question/product/${product_id}`,
-      params: { limit, page },
-    })
-    .then((response) => {
-      if (response.tokens) {
-        cookies().then((cookieStore) => {
-          updateTokensInAction(cookieStore, response.tokens);
-        });
-      }
-      return response;
-    });
+export const fetchProductQuestions = async (product_id: string, page: string, limit: string) => {
+  return await fetchService.get<{
+    questions: QuestionModel[];
+    totalCount: number;
+    paginationPage: number;
+  }>({
+    url: `product-question/product/${product_id}`,
+    params: { page, limit },
+    tags: [`Questions_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductReviews = async (product_id: string, page: string, limit: string) => {
+  return await fetchService.get<{
+    reviews: ReviewModel[];
+    totalCount: number;
+    paginationPage: number;
+  }>({
+    url: `product-review/product/${product_id}`,
+    params: { page, limit },
+    tags: [`Reviews_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchMyProductReview = async (product_id: string) => {
+  return await fetchService.get<ReviewModel | null>({
+    url: `product-review/my/${product_id}`,
+    tags: [`ReviewMy_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchCanReviewProduct = async (product_id: string) => {
+  return await fetchService.get<boolean>({
+    url: `product/can-review/${product_id}`,
+    tags: [`CanReview_${product_id}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchUser = async () => {
+  return await fetchService.get<UserModel>({
+    url: "users/me",
+    tags: ["UserMe"],
+    revalidate: 60,
+  });
+};
+
+export const fetchProductsByIds = async (ids: string) => {
+  return await fetchService.get<ProductModel[]>({
+    url: "product/by-ids",
+    params: { ids },
+    tags: [`Recent_${ids}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchRecommendedProducts = async (
+  favorite_ids: string,
+  cart_ids: string,
+  viewed_ids: string,
+  limit: string,
+) => {
+  return await fetchService.get<ProductModel[]>({
+    url: "product/recommended",
+    params: { favorite_ids, cart_ids, viewed_ids, limit },
+    tags: [`Recommended_${favorite_ids}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchBuyTogetherProducts = async (ids: string) => {
+  return await fetchService.get<ProductModel[]>({
+    url: "product/buy-together",
+    params: { ids },
+    tags: [`ProductBuyTogether_${ids}`],
+    revalidate: 60,
+  });
+};
+
+export const fetchSimilarProducts = async (product_id: string) => {
+  return await fetchService.get<ProductModel[]>({
+    url: `product/similar/${product_id}`,
+    tags: [`ProductSimilar_${product_id}`],
+    revalidate: 60,
+  });
 };

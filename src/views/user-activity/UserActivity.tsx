@@ -1,13 +1,15 @@
 import Link from "next/link";
 import {
+  fetchCanReviewProduct,
+  fetchMyProductReview,
+  fetchProduct,
+  fetchProductQuestions,
+  fetchProductReviews,
+  fetchUser,
+} from "@/app/action";
+import {
   type CreateReviewPayload,
   type EditReviewPayload,
-  fetchProductCanReview,
-  fetchProductIncrementView,
-  fetchProductQuestion,
-  fetchProductReviewMy,
-  fetchProductReviews,
-  fetchUserData,
   type QuestionModel,
   type ReviewModel,
 } from "@/app/catalog/detail/[id]/action";
@@ -52,12 +54,12 @@ export const UserActivity = async (props: Props) => {
 
   const [userData, reviewsData, canReviewData, myReviewData, productData, questionData] =
     await Promise.all([
-      fetchUserData(),
-      fetchProductReviews(product_id),
-      fetchProductCanReview(product_id),
-      fetchProductReviewMy(product_id),
-      fetchProductIncrementView(product_id),
-      fetchProductQuestion(product_id),
+      fetchUser(),
+      fetchProductReviews(product_id, "1", "30"),
+      fetchCanReviewProduct(product_id),
+      fetchMyProductReview(product_id),
+      fetchProduct(product_id),
+      fetchProductQuestions(product_id, "1", "30"),
     ]);
 
   const canReview = typeof canReviewData.data === "boolean" ? canReviewData.data : false;

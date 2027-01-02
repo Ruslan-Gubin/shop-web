@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { LinkButton } from "@/shared/ui/link-button/LinkButton";
 import { ServicesCard } from "../components/ServicesCard/ServicesCard";
 import { ServicesList } from "../components/ServicesList/ServicesList";
@@ -65,9 +66,10 @@ const faqs = [
   },
 ];
 
-export const instant = false;
-
 export default async function FaqPage() {
+  "use cache";
+  cacheLife("max");
+
   return (
     <section className="page-wrapper">
       <ServicesCard>

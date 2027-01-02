@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   fetchProduct,
-  fetchProductPrices,
+  fetchProductPricesForUser,
   fetchProductQuestions,
   fetchProductSpecifications,
   fetchProductStocks,
@@ -56,22 +56,22 @@ export const QuickViewModal = (props: Props) => {
           const product = response.data;
           setProduct(product);
 
-          fetchProductPrices(product.id).then((response) => {
+          fetchProductPricesForUser(String(product.id)).then((response) => {
             if (response.status === "success" && response.data) {
               setPriceList(response.data);
             }
 
-            fetchProductSpecifications(product.id).then((response) => {
+            fetchProductSpecifications(String(product.id)).then((response) => {
               if (response.status === "success" && response.data) {
                 setSpecifications(getSpecificationsProductInfo(product, response.data));
               }
 
-              fetchProductStocks(product.id).then((response) => {
+              fetchProductStocks(String(product.id)).then((response) => {
                 if (response.status === "success" && response.data) {
                   setStocks(response.data);
                 }
 
-                fetchProductQuestions(product.id, "1", "1").then((response) => {
+                fetchProductQuestions(String(product.id), "1", "1").then((response) => {
                   if (response.status === "success" && response.data) {
                     setQuestionCount(response?.data?.totalCount || 0);
                   }
